@@ -1,7 +1,14 @@
-import React from 'react'
+import Banner from "./Banner/Banner";
+import Card from "./Card/Card";
 
-export default function NewsPage() {
+const page = () => {
   return (
-    <div>NewsPage</div>
-  )
-}
+    <div>
+      <Banner />
+
+      <Card />
+    </div>
+  );
+};
+
+export default page;
