@@ -6,6 +6,7 @@ import { Header, Footer } from "@/widgets";
 import { cn } from "@/shared/api/utils";
 import { QueryProvider } from "@/shared/api/query-provider";
 
+import { LanguageProvider } from "@/shared/i18n/language";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -32,11 +33,13 @@ export default function RootLayout({
         inter.variable
       )}
     >
-      <body className="flex flex-col">
+      <body className="flex min-h-dvh flex-col">
         <QueryProvider>
+          <LanguageProvider>
           <Header />
           {children}
           <Footer />
+          </LanguageProvider>
         </QueryProvider>
       </body>
     </html>
