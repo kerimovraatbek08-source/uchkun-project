@@ -1,10 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useLanguage } from '@/shared/i18n/language';
 
 export const Footer = () => {
-  const { t } = useLanguage();
 
   return (
     <footer className="mt-auto w-full shrink-0 bg-[#111827] text-white">
@@ -13,9 +11,8 @@ export const Footer = () => {
           <img src="/figma/4f8d6.svg" alt="Учкун" width={136} height={32} className="h-[32px] w-[136px] min-[601px]:h-[24px] min-[601px]:w-[100px] min-[1100px]:h-[32px] min-[1100px]:w-[136px]" />
         </Link>
         <p className="mt-[16px] w-full max-w-[328px] text-[10px] leading-[1.4] min-[601px]:mt-0 min-[601px]:max-w-[532px] min-[601px]:text-[12px] min-[1100px]:max-w-none min-[1100px]:text-[18px]">
-          {t('© 2011-2026 ОАО «Учкун» — полиграфическое предприятие государственного значения.')}
-          <br />
-          {t('Копирование материалов возможно только с письменного разрешения администрации.')}
+          <span className="block">© 2011-2026 ОАО «Учкун» — полиграфическое предприятие государственного значения.</span>
+          <span className="block">Копирование материалов возможно только с письменного разрешения администрации.</span>
         </p>
       </div>
       <div className="flex h-[40px] items-center justify-center gap-[10px] bg-white text-black min-[601px]:h-[52px]">

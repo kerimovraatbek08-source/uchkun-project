@@ -2,12 +2,10 @@
 
 import Link from 'next/link';
 import { featuredNews } from '@/entities/news/model/data';
-import { useLanguage } from '@/shared/i18n/language';
 
 type SearchResultCardProps = { index: number };
 
 export function SearchResultCard({ index }: SearchResultCardProps) {
-  const { t } = useLanguage();
 
   return (
     <Link
@@ -23,7 +21,7 @@ export function SearchResultCard({ index }: SearchResultCardProps) {
       />
       <div className="flex min-w-0 flex-1 flex-col justify-between">
         <p className="line-clamp-3 text-[14px] leading-[1.2] font-semibold text-[#00249c] max-[600px]:text-[12px]">
-          {t(featuredNews.title)}
+          {featuredNews.title}
         </p>
         <time dateTime="2026-12-04" className="self-end text-[11px] text-[#747474]">04.12.26</time>
       </div>

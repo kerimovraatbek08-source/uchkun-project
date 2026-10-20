@@ -2,12 +2,10 @@
 
 import Link from 'next/link';
 import { featuredNews } from '@/entities/news/model/data';
-import { useLanguage } from '@/shared/i18n/language';
 
 type NewsCardProps = { index: number };
 
 export function NewsCard({ index }: NewsCardProps) {
-  const { t } = useLanguage();
   const featured = index === 0;
   return (
     <Link
@@ -28,8 +26,8 @@ export function NewsCard({ index }: NewsCardProps) {
           : 'bg-[linear-gradient(180deg,rgba(75,70,70,.18)_36%,rgba(15,33,93,.65)_63%,rgba(8,35,125,.825)_70%,#00249c_100%)]'}`}
       />
       <div className="relative z-[1]">
-        <strong className="block font-semibold max-[600px]:font-medium">{t(featuredNews.title)}</strong>
-        <p className={`mt-[8px] text-[10px] leading-[1.4] max-[1050px]:max-h-[28px] max-[1050px]:overflow-hidden max-[600px]:hidden ${featured ? 'mt-[16px] text-[16px] max-[1050px]:max-h-none max-[1050px]:text-[12px]' : ''}`}>{t(featuredNews.description)}</p>
+        <strong className="block font-semibold max-[600px]:font-medium">{featuredNews.title}</strong>
+        <p className={`mt-[8px] text-[10px] leading-[1.4] max-[1050px]:max-h-[28px] max-[1050px]:overflow-hidden max-[600px]:hidden ${featured ? 'mt-[16px] text-[16px] max-[1050px]:max-h-none max-[1050px]:text-[12px]' : ''}`}>{featuredNews.description}</p>
       </div>
     </Link>
   );
