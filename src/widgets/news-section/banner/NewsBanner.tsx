@@ -2,7 +2,7 @@ import type { FC } from "react";
 import BannerImg from "../img/banner.png";
 import Image from "next/image";
 
-const Banner: FC = () => {
+const NewsBanner: FC = () => {
   return (
     <section className="relative mt-0 h-65 w-full overflow-hidden bg-[#B1B1B1] sm:h-83 lg:h-107">
       <Image
@@ -27,4 +27,4 @@ const Banner: FC = () => {
   );
 };
 
-export default Banner;
+export default NewsBanner;

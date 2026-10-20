@@ -1,12 +1,10 @@
-import Banner from "./Banner/Banner";
-import Card from "./Card/Card";
+import { NewsBanner, NewsCard } from "@/widgets";
 
 const page = () => {
   return (
     <div>
-      <Banner />
-
-      <Card />
+      <NewsBanner />
+      <NewsCard />
     </div>
   );
 };
