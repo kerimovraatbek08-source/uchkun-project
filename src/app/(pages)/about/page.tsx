@@ -127,7 +127,7 @@ export default function ManagementHistoryPage() {
         bgImage="/Фон.png"
       />
 
-      <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-[80px] mt-[60px] md:mt-[40px] space-y-[60px] lg:space-y-[80px]">
+      <div className="mx-auto w-full container px-5 lg:px-[80px] mt-[60px] md:mt-[40px] space-y-[60px] lg:space-y-[80px]">
         <section>
           <div className="flex justify-between items-start gap-4">
             <div>
