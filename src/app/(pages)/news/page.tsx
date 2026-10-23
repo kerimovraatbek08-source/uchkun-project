@@ -1,7 +1,12 @@
-import React from 'react'
+import { NewsBanner, NewsCard } from "@/widgets";
 
-export default function NewsPage() {
+const page = () => {
   return (
-    <div>NewsPage</div>
-  )
-}
+    <div>
+      <NewsBanner />
+      <NewsCard />
+    </div>
+  );
+};
+
+export default page;

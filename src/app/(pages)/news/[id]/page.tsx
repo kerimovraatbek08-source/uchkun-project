@@ -1,7 +1,10 @@
-import React from 'react'
+import React from "react";
+import { NewsDetail } from "./NewsDetail/NewsDetail";
 
 export default function DetailNewsPage() {
   return (
-    <div>DetailNewsPage</div>
-  )
+    <div>
+      <NewsDetail />
+    </div>
+  );
 }

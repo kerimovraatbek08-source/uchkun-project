@@ -1,3 +1,5 @@
 export {Header} from './header/Header'
 export {Footer} from './footer/Footer'
 export {Banner} from './home-sections/banner/Banner'
+export { default as NewsBanner} from './news-section/banner/NewsBanner'
+export { default as NewsCard} from './news-section/card/NewsCard'
