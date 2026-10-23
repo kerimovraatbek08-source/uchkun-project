@@ -1,4 +1,4 @@
-import { VacanciesCard } from "@/widgets";
+import { VacanciesCard } from "@/widgets/vacancies-sections/vacancies-card/VacanciesCard";
 
 export default function VacanciesPage() {
   return (

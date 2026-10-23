@@ -1,0 +1,31 @@
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, 250px); gap: 20px; }
+.card { position: relative; overflow: hidden; border-radius: 6px; background: white; color: white; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-size: 12px; line-height: 1.2; }
+.card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(75,70,70,.18) 36.543%, rgba(15,33,93,.65) 63.905%, rgba(8,35,125,.825) 70.649%, #00249c 100%); }
+.featured { grid-row: span 2; padding: 16px; font-size: 16px; }
+.featured::after { background: linear-gradient(180deg, rgba(75,70,70,.15) 25.164%, rgba(128,145,205,.65) 61.488%, rgba(64,91,181,.825) 68.547%, #00249c 100%); }
+.image { position: absolute; top: 0; left: 0; width: 100%; height: 162px; object-fit: cover; }
+.featured .image { height: 353px; }
+.content { position: relative; z-index: 1; }
+.content strong { display: block; }
+.content p { font-size: 10px; line-height: 1.4; margin-top: 8px; }
+.featured .content p { font-size: 16px; margin-top: 16px; }
+@media (min-width: 601px) and (max-width: 1050px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 218px); }
+  .card:nth-child(n+4) { display: none; }
+  .card { padding: 6px; }
+  .featured { padding: 10px; font-size: 14px; }
+  .featured .image { height: 331px; }
+  .content p { max-height: 28px; overflow: hidden; }
+  .featured .content p { font-size: 12px; max-height: none; margin-top: 16px; }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 280px; gap: 16px; }
+  .card:nth-child(n+3) { display: none; }
+  .card, .featured { padding: 6px; font-size: 14px; grid-row: auto; }
+  .image, .featured .image { height: 150px; }
+  .card:nth-child(2) .image { content: url('/figma/af16e.png'); }
+  .card::after, .featured::after { background: linear-gradient(180deg, rgba(75,70,70,.18) 38.444%, rgba(15,33,93,.6) 53.341%, rgba(8,35,125,.825) 61.768%, #00249c 100%); }
+  .content strong { font-weight: 500; }
+  .content p { display: none; }
+}
+.card::after { content: none; }
