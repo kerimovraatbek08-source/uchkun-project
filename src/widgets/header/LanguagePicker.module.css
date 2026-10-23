@@ -1,0 +1,14 @@
+.picker { position: relative; font-family: var(--font-sans), sans-serif; }
+.trigger { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 68px; height: 42px; padding: 0 10px; border: 1px solid transparent; border-radius: 10px; color: inherit; background: transparent; cursor: pointer; font-size: 16px; font-weight: 600; line-height: 1; transition: background .18s, border-color .18s; }
+.trigger:hover, .trigger[aria-expanded='true'] { background: rgba(128, 145, 175, .18); border-color: rgba(128, 145, 175, .25); }
+.trigger:focus-visible, .option:focus-visible, .mobileButton:focus-visible { outline: 2px solid #cb9a42; outline-offset: 2px; }
+.arrow { transition: transform .18s; }
+.trigger[aria-expanded='true'] .arrow { transform: rotate(180deg); }
+.options { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20; width: 188px; padding: 6px; background: #fff; color: #111827; border: 1px solid #e8ecf2; border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 16, 53, .18); }
+.option { width: 100%; min-height: 42px; display: flex; align-items: center; gap: 10px; padding: 7px 10px; color: #26344b; border: 0; border-radius: 8px; background: transparent; cursor: pointer; text-align: left; font-size: 14px; font-weight: 500; }
+.option:hover, .option[aria-pressed='true'] { background: #f0f4fc; color: #00249c; }
+.code { flex: 0 0 33px; color: #64748b; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.check { margin-left: auto; color: #00249c; font-size: 16px; }
+.mobileButton { display: grid; place-items: center; min-width: 48px; height: 40px; padding: 0 8px; border: 1px solid transparent; border-radius: 10px; color: rgba(255,255,255,.75); background: transparent; font: 500 18px/1 var(--font-sans), sans-serif; cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
+.mobileButton:hover { background: rgba(255,255,255,.1); color: white; }
+.mobileButton[aria-pressed='true'] { border-color: #cb9a42; color: white; background: rgba(203,154,66,.15); }

@@ -1,9 +1,15 @@
-import {Banner} from '@/widgets'
+import { Hero } from '@/widgets/home-sections/hero/Hero';
+import { AboutSection } from '@/widgets/home-sections/about/AboutSection';
+import { DirectionsSection } from '@/widgets/home-sections/directions/DirectionsSection';
+import { NewsSection } from '@/widgets/home-sections/news/NewsSection';
 
 export default function Home() {
   return (
-    <div className="flex flex-col ">
-        <Banner/>
-    </div>
+    <main className="home">
+      <Hero />
+      <AboutSection />
+      <DirectionsSection />
+      <NewsSection />
+    </main>
   );
 }
