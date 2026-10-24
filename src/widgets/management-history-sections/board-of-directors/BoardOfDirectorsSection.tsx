@@ -67,7 +67,7 @@ export const BoardOfDirectorsSection: FC<BoardOfDirectorsSectionProps> = ({
           </a>
         ) : (
           <a
-            href="/board-of-directors"
+            href="/management-history/board-of-directors"
             className="group flex items-center gap-[10px] text-[24px] sm:text-[28px] font-semibold text-custom-primary leading-none mt-[8px] hover:opacity-80 transition-opacity shrink-0"
           >
             <span>
