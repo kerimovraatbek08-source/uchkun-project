@@ -1,111 +1,68 @@
-
-
 export const LabelingCenter = () => {
-
     return (
-        <div className="container flex flex-col xl:my-[80px] my-[60px]">
-            <div className="grid xl:grid-cols-[1.6fr_1fr] md:grid-cols-[1fr_1fr] xl:gap-[30px] md:gap-[10px] gap-[30px]">
-                <div className="col-start-1 row-start-1">
-                    <h2
-                        className="xl:text-[48px] sm:text-[36px] text-[32px] text-[#00249C] font-[600] pb-[20px]"
-                    >
+        <section className="container mx-auto px-4 my-[60px] xl:my-[80px]">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1.6fr_1fr] gap-[30px] items-start">
+                <div className="md:col-start-1 md:row-start-1">
+                    <h2 className="text-[32px] sm:text-[36px] xl:text-[48px] text-[#00249C] font-semibold pb-4 leading-[1.2]">
                         Центр маркировки товаров
                     </h2>
-                    <p
-                        className="max-w-[580px] text-[20px] font-[400] text-base/[25px]"
-                    >
+                    <p className="max-w-[580px] text-[18px] sm:text-[20px] font-normal text-[#333] leading-[1.5]">
                         ОАО «Учкун» обеспечивает развитие и сопровождение информационной инфраструктуры системы маркировки, а также взаимодействие с государственными органами и участниками товарооборота.
                     </p>
                 </div>
-                <div
-                    className="
-                            xl:w-[534px] 
-                            md:w-[354px]
-                            xl:h-[100%] 
-                            md:h-[313px]
-                            xl:col-start-2 
-                            md:col-start-2
-                            xl:row-start-1
-                            md:row-start-1 
-                            xl:row-span-2 
-                            md:row-span-1
-                            m-auto
-                        "
-                >
+
+                <div className="w-full h-full overflow-hidden rounded-[20px] md:col-start-2 md:row-start-1 xl:row-span-2 shadow-sm">
                     <img
                         src="/workers.jpg"
-                        alt="workers"
-                        className="w-[100%] md:h-[100%] min-h-[313px] rounded-[20px]"
+                        alt="Сотрудники центра маркировки"
+                        className="w-full h-full min-h-[313px] xl:h-full object-cover rounded-[20px]"
                     />
                 </div>
-                <div
-                    className="
-                            flex 
-                            gap-[5%] 
-                            md:flex-row
-                            flex-col
-                            xl:justify-normal
-                            md:justify-around
-                            xl:col-start-1 
-                            xl:row-start-2 
-                            md:col-span-2 
-                            xl:m-0
-                            md:mt-[35px]
-                        "
-                >
-                    <div className="xl:min-w-[20%] min-w-[25%] flex flex-col gap-[30px] justify-center text-[#00249C]">
-                        <div className="flex gap-[20px] xl:w-auto sm:w-[325px]">
-                            <div className="w-[60px] h-[60px] bg-[#00249C] rounded-[10px] flex justify-center items-center">
-                                <img
-                                    src="/email.png"
-                                    alt="email"
-                                    className="min-w-[30px] min-h-[30px]"
-                                />
+
+                <div className="md:col-span-2 xl:col-span-1 xl:col-start-1 xl:row-start-2 flex flex-col md:flex-row xl:flex-row gap-[30px] justify-between items-stretch">
+
+                    <div className="flex flex-col gap-6 justify-center text-[#00249C] py-2 flex-1">
+                        <div className="flex items-center gap-5">
+                            <div className="w-[60px] h-[60px] bg-[#00249C] rounded-[10px] flex justify-center items-center shrink-0 shadow-sm">
+                                <img src="/email.png" alt="email" className="w-[30px] h-[30px] object-contain" />
                             </div>
-                            <div className="flex items-center">
-                                <h4>info@teksher.kg</h4>
-                            </div>
+                            <span className="text-[16px] sm:text-[18px] font-medium break-all">info@teksher.kg</span>
                         </div>
-                        <div className="flex gap-[20px]">
-                            <div className="min-w-[60px] min-h-[60px] bg-[#00249C] rounded-[10px] flex justify-center items-center">
-                                <img
-                                    src="/phone.png"
-                                    alt="phone"
-                                    className="min-w-[30px] min-h-[30px]"
-                                />
+
+                        <div className="flex items-center gap-5">
+                            <div className="w-[60px] h-[60px] bg-[#00249C] rounded-[10px] flex justify-center items-center shrink-0 shadow-sm">
+                                <img src="/phone.png" alt="phone" className="w-[30px] h-[30px] object-contain" />
                             </div>
-                            <div className="flex items-center">
-                                <h4>+996 999 333 999</h4>
-                            </div>
+                            <span className="text-[16px] sm:text-[18px] font-medium">+996 999 333 999</span>
                         </div>
-                        <div className="flex gap-[20px]">
-                            <div className="w-[60px] h-[60px] bg-[#00249C] rounded-[10px] flex justify-center items-center">
-                                <img
-                                    src="/international.png"
-                                    alt="international"
-                                    className="min-w-[30px] min-h-[30px]"
-                                />
+
+                        <div className="flex items-center gap-5">
+                            <div className="w-[60px] h-[60px] bg-[#00249C] rounded-[10px] flex justify-center items-center shrink-0 shadow-sm">
+                                <img src="/international.png" alt="international" className="w-[30px] h-[30px] object-contain" />
                             </div>
-                            <div className="flex items-center">
-                                <h4>main.teksher.kg</h4>
-                            </div>
+                            <span className="text-[16px] sm:text-[18px] font-medium">main.teksher.kg</span>
                         </div>
                     </div>
-                    <div className="xl:w-[364px] md:w-[354px] w-[100%] xl:h-[320px] md:h-[324px] h-auto border-1 border-[#00249C] rounded-[10px] p-[30px] text-[#00249C] relative">
-                        <h3 className="text-[28px] font-[600] pb-[30px]">
-                            Свяжитесь с нами
-                        </h3>
-                        <p className="text-[20px] font-[400] pb-[64px] text-base/[21.5px]">
-                            Оставьте заявку — наши специалисты ответят на все вопросы и помогут с выбором решения.
-                        </p>
-                        <div className="absolute bottom-[30px]">
-                            <button className="w-[174px] h-[40px] flex justify-center items-center text-[16px] text-[#fff] font-[400] bg-[#00249C] rounded-[10px]">
+
+                    <div className="w-full md:w-[354px] xl:w-[364px] border border-[#00249C] rounded-[10px] p-[30px] text-[#00249C] flex flex-col justify-between bg-white shadow-sm shrink-0">
+                        <div>
+                            <h3 className="text-[24px] sm:text-[28px] font-semibold pb-3">
+                                Свяжитесь с нами
+                            </h3>
+                            <p className="text-[16px] sm:text-[18px] font-normal pb-6 leading-[1.4] text-[#444]">
+                                Оставьте заявку — наши специалисты ответят на все вопросы и помогут с выбором решения.
+                            </p>
+                        </div>
+                        <div>
+                            <button className="w-full sm:w-[174px] h-[40px] flex justify-center items-center text-[16px] text-white font-medium bg-[#00249C] rounded-[10px] hover:bg-[#001d80] transition-all shadow-sm">
                                 Написать нам
                             </button>
                         </div>
                     </div>
+
                 </div>
+
             </div>
-        </div>
-    )
-}
+        </section>
+    );
+};
