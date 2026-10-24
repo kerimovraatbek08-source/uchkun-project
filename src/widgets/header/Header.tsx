@@ -9,7 +9,7 @@ const items = [
   { label: 'Деятельность', href: '/#directions', dropdown: true },
   { label: 'Новости', href: '/news', dropdown: false },
   { label: 'Контакты', href: '/#contacts', dropdown: false },
-  { label: 'Вакансии', href: '/#vacancies', dropdown: false },
+  { label: 'Вакансии', href: '/vacancies', dropdown: false },
 ] as const;
 
 const languages = [
