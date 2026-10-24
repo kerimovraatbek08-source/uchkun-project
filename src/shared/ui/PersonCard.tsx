@@ -8,7 +8,7 @@ interface PersonCardProps {
 
 export const PersonCard = ({ name, role, imageUrl }: PersonCardProps) => {
   return (
-    <div className="relative w-full aspect-[352/481] lg:aspect-[302/436] rounded-[15px] overflow-hidden group bg-gray-100">
+    <div className="relative w-full mx-auto max-w-[340px] sm:max-w-[380px] lg:max-w-none aspect-[352/481] lg:aspect-[302/436] rounded-[15px] overflow-hidden group bg-custom-gray4">
       <Image
         src={imageUrl}
         alt={name}
@@ -16,14 +16,16 @@ export const PersonCard = ({ name, role, imageUrl }: PersonCardProps) => {
         className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
       />
 
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1E1E1E]/[0.29] via-[#00249C]/30 to-[#00249C]/85 to-100%" />
+      <div className="absolute inset-0 bg-gradient-to-b from-custom-blue2/[0.29] via-custom-primary/30 to-custom-primary/85 to-100%" />
 
-      <div className="absolute bottom-[25px] left-[24px] flex flex-col gap-[13px] z-10 pr-[20px]">
-        <h3 className="text-[28px] lg:text-[24px] font-normal text-white leading-[1.2] max-w-[220px] lg:max-w-[185px]">
+      <div className="absolute inset-x-0 bottom-0 p-[16px] xl:p-[24px] flex flex-col gap-[6px] xl:gap-[12px] z-10">
+        <h3 className="text-[20px] sm:text-[22px] lg:text-[18px] xl:text-[24px] font-normal text-custom-grayBlue leading-[1.15] tracking-tight">
           {name}
         </h3>
 
-        <p className="text-[18px] font-light text-white leading-none">{role}</p>
+        <p className="text-[14px] lg:text-[13px] xl:text-[18px] font-light text-custom-grayBlue leading-none">
+          {role}
+        </p>
       </div>
     </div>
   );
