@@ -53,13 +53,6 @@ function ContactIcon({ type }: { type: "pin" | "phone" | "mail" }) {
 export function ContactsPage() {
   return (
     <main className="w-full flex-1 bg-[#f7f7f7] text-[#00249c]">
-      <section
-        className="relative min-h-[302px] overflow-hidden bg-[#09234d] bg-cover bg-center text-white min-[601px]:min-h-[390px] min-[1100px]:min-h-[560px]"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(1, 27, 55, 0.93) 0%, rgba(1, 27, 55, 0.55) 42%, rgba(1, 27, 55, 0.12) 100%), url('/figma/ce9aa.png')",
-        }}
-      />
       <div className="mx-auto w-full container px-[16px] pb-[70px] pt-[34px] min-[601px]:px-[30px] min-[601px]:pb-[80px] min-[1100px]:px-[80px]">
         <section
           aria-label="Контактная информация"

@@ -71,11 +71,8 @@
     background: #fdf2f4;
   }
   ::-webkit-scrollbar-thumb {
-    background: #e88d9f;
+    background: #323232;
     border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #c75d73;
   }
 }
 body {

@@ -85,7 +85,7 @@ export const VacanciesCard = () => {
         }
     ]
     return (
-        <div className="container">
+        <div className="container ">
             <div className="w-auto h-auto mb-[100px]">
                 <div className="lg:w-[262px] w-[229px] flex flex-col lg:gap-[10px] gap-[12px] md:m-[40px_auto] sm:mt-[40px] sm:mb-[45px] sm:m-auto m-[45px_auto] text-[#3C50A6]">
                     <ul className="text-center list-disc pl-5">
