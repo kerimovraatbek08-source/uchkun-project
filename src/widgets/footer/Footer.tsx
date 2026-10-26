@@ -6,7 +6,7 @@ export const Footer = () => {
 
   return (
     <footer className="mt-auto w-full shrink-0 bg-[#111827] text-white">
-      <div className="mx-auto flex h-[139px] max-w-[1440px] flex-col items-center px-[16px] pt-[20px] min-[601px]:h-[94px] min-[601px]:flex-row min-[601px]:items-start min-[601px]:gap-[36px] min-[601px]:px-[24px] min-[601px]:pt-[36px] min-[1100px]:h-[122px] min-[1100px]:gap-[108px] min-[1100px]:px-[80px]">
+      <div className="mx-auto w-full flex h-[139px] container flex-col items-center pt-[20px] min-[601px]:h-[94px] min-[601px]:flex-row min-[601px]:items-start min-[601px]:gap-[36px] min-[601px]:pt-[36px] min-[1100px]:h-[122px] min-[1100px]:gap-[108px] ">
         <Link href="/" aria-label="Учкун — главная" className="shrink-0 min-[601px]:mt-[6px] min-[1100px]:mt-[9px]">
           <img src="/figma/4f8d6.svg" alt="Учкун" width={136} height={32} className="h-[32px] w-[136px] min-[601px]:h-[24px] min-[601px]:w-[100px] min-[1100px]:h-[32px] min-[1100px]:w-[136px]" />
         </Link>
