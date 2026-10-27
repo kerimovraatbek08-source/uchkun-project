@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 const items = [
-  { label: 'О нас', href: '/about', dropdown: true },
+  { label: 'О нас', href: '/enterprise', dropdown: true },
   { label: 'Деятельность', href: '/#directions', dropdown: true },
   { label: 'Новости', href: '/news', dropdown: false },
   { label: 'Контакты', href: '/contacts', dropdown: false },
@@ -156,7 +156,7 @@ export const Header = () => {
                       ) : (
                         <>
                           <Link href="/management-history" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">Управление и история</Link>
-                          <Link href="/about" onClick={() => setExpanded(null)} className="hover:underline">О предприятии</Link>
+                          <Link href="/enterprise" onClick={() => setExpanded(null)} className="hover:underline">О предприятии</Link>
                         </>
                       )}
                     </div>

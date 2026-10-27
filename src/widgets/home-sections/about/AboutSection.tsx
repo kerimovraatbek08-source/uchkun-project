@@ -14,7 +14,7 @@ export function AboutSection() {
           <h3 className="mb-[20px] text-[32px] leading-[1.2] font-bold text-[#093054] max-[600px]:font-medium">Надёжность и опыт на службе государства</h3>
           <p className="mb-[18px] text-[16px] leading-[1.4] text-[#14334d]">АО «Учкун» — ведущий производитель защищенной полиграфической продукции и государственных документов в Кыргызской Республике с 1926 года.</p>
           <p className="mb-[18px] text-[16px] leading-[1.4] text-[#14334d]">Мы сочетаем многолетний опыт и современные технологии, чтобы обеспечивать высокое качество, безопасность и доверие миллионов граждан.</p>
-          <Link href="/about" className="mt-[40px] hidden items-center justify-between border border-[#1a6bad] px-[16px] py-[10px] text-[16px] text-[#1a6bad] max-[600px]:flex">
+          <Link href="/enterprise" className="mt-[40px] hidden items-center justify-between border border-[#1a6bad] px-[16px] py-[10px] text-[16px] text-[#1a6bad] max-[600px]:flex">
             Подробнее о предприятии <span>→</span>
           </Link>
         </div>

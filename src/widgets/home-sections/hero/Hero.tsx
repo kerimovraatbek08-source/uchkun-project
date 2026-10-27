@@ -34,7 +34,7 @@ export function Hero() {
         <h1 className="relative z-[1] max-w-[835px] text-[48px] leading-[1.2] font-bold max-[1050px]:max-w-[529px] max-[1050px]:text-[36px] max-[600px]:max-w-[328px] max-[600px]:text-[20px]">Государственный траст основан на качественной печати.</h1>
         <p className="relative z-[1] mt-[34px] max-w-[726px] text-[32px] leading-[1.2] max-[1050px]:mt-[20px] max-[1050px]:max-w-[450px] max-[1050px]:text-[24px] max-[600px]:hidden">Надежное производство во благо Кыргызстана</p>
         <p className="relative z-[1] mt-[18px] hidden max-w-[225px] text-[12px] leading-normal max-[600px]:block">Защищённые документы, современная полиграфия и решения, которым доверяет государство.</p>
-        <Link href="/about" className="mt-[86px] flex h-[46px] w-[236px] items-center justify-center rounded-[49px] bg-[#cb9a42] font-semibold max-[1050px]:mt-[35px] max-[600px]:hidden">Подробнее</Link>
+        <Link href="/enterprise" className="mt-[86px] flex h-[46px] w-[236px] items-center justify-center rounded-[49px] bg-[#cb9a42] font-semibold max-[1050px]:mt-[35px] max-[600px]:hidden">Подробнее</Link>
         <div className="mt-[83px] flex w-full max-w-[956px] justify-between gap-[20px] rounded-[20px] border border-[#cb9a42] bg-[#0a2139] p-[25px] max-[1050px]:mt-[35px] max-[1050px]:p-[15px] max-[600px]:hidden">
           {heroFeatures.map(item => (
             <div className="flex items-center gap-[12px] text-[16px] leading-[1.2] max-[1050px]:text-[12px]" key={item.name}>
