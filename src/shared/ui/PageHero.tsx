@@ -19,8 +19,16 @@ export const PageHero = ({ title, description, bgImage, breadcrumbs }: PageHeroP
       className="relative w-full min-h-[552px] sm:min-h-[587px] lg:min-h-[554px] flex flex-col bg-cover bg-center"
       style={{ backgroundImage: `url(${bgImage})` }}
     >
-      <div className="absolute inset-0 bg-black/40 lg:hidden pointer-events-none" />
-      <div className="absolute inset-0 z-0 pointer-events-none bg-[#012750]/50 sm:bg-gradient-to-r sm:from-[#012750]/[0.86] sm:from-[35%] sm:to-transparent sm:to-[50%] lg:hidden" />
+      <div className="absolute inset-0 bg-black/30 pointer-events-none" />
+
+      <div 
+        className="
+          absolute inset-0 z-0 pointer-events-none 
+          bg-gradient-to-r 
+          from-[#012750]/95 via-[#012750]/60 to-transparent 
+          lg:from-[#012750]/90 lg:via-[#012750]/40 lg:to-transparent
+        " 
+      />
 
       <div className="relative z-10 container pt-[100px] lg:pt-[120px]">
         <div>
