@@ -148,7 +148,7 @@ export const Header = () => {
                     <div className={`absolute left-0 top-[43px] z-[120] flex min-w-[230px] flex-col gap-[8px] whitespace-normal bg-transparent pt-[3px] text-[14px] font-medium leading-[1.25] drop-shadow-[0_1px_2px_rgba(0,0,0,.35)] ${isTransparent ? 'text-white' : 'text-[#010016]'}`}>
                       {item.label === 'Деятельность' ? (
                         <>
-                          <Link href="/#directions" onClick={() => setExpanded(null)} className="hover:underline">Документы и идентификация</Link>
+                          <Link href="/document" onClick={() => setExpanded(null)} className="hover:underline">Документы и идентификация</Link>
                           <Link href="/#directions" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">Защищенная полиграфия</Link>
                           <Link href="/marking" onClick={() => setExpanded(null)} className="hover:underline">Маркировка</Link>
                           <Link href="/#directions" onClick={() => setExpanded(null)} className="hover:underline">Печать книги</Link>

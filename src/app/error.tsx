@@ -27,6 +27,7 @@ export default function Error({
       >
         Попробовать снова
       </button>
+      500
     </div>
   );
 }
