@@ -5,16 +5,15 @@ import diplom from "./img/Rectangle 41 .png";
 
 const PassportDocuments = () => {
   return (
-    <main className="w-full">
+    <main className="w-full mt-[50px] md:mt-[120px]">
       <div
         className="
-          container grid w-full
+          container mx-auto  grid w-full
           grid-cols-[minmax(0,45%)_minmax(0,55%)]
-          gap-0
+          items-center gap-0
           max-[500px]:flex
           max-[500px]:flex-col
           max-[500px]:gap-0
-          max-[500px]:px-0
         "
       >
         {/* Текстовая часть */}
