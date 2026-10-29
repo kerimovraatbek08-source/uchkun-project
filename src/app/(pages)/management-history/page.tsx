@@ -25,7 +25,7 @@ export default function ManagementHistoryPage() {
         }
         breadcrumbs={[
           { label: "О нас", href: "" },
-          { label: "Управление и история", href: "/management-history" }
+          { label: "Управление и история", href: "/management-history" },
         ]}
         bgImage="/Фон.png"
       />
