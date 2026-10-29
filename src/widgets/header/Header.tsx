@@ -18,9 +18,21 @@ const languages = [
   { code: 'en', label: 'Eng', name: 'English' },
 ] as const;
 
+const solidPages = [
+  '/',
+  '/contacts',
+  '/marking',
+  '/vacancies',
+  '/management-history',
+  '/document',
+  // сюда можно добавлять другие страницы, где нужен белый фон
+];
+
 export const Header = () => {
   const pathname = usePathname();
-  const isTransparent = pathname !== '/search';
+  const isSolid = solidPages.includes(pathname);
+
+  const isTransparent = isSolid;
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState('ru');
@@ -130,8 +142,8 @@ export const Header = () => {
   );
 
   return (
-    <header className={`container absolute inset-x-0 top-0 z-[100] isolate w-full overflow-visible font-sans ${isTransparent ? 'text-[#f6f6f6]' : 'rounded-b-[10px] bg-[#fffffe] text-[#010016]'}`}>
-      <div className="mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between  min-[601px]:h-[84px] min-[1100px]:relative">
+    <header className={`absolute inset-x-0 top-0 z-[100] isolate w-full overflow-visible font-sans ${isTransparent ? 'text-[#f6f6f6]' : 'rounded-b-[10px] bg-[#fffffe] text-[#010016]'}`}>
+      <div className="container mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between  min-[601px]:h-[84px] min-[1100px]:relative">
         <Link href="/" aria-label="Учкун — главная" className="shrink-0">
           <img src="/figma/4f8d6.svg" alt="Учкун" width={136} height={32} className="h-[32px] w-[136px]" />
         </Link>

@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function NotFound() {
   return (
-    <div className="relative w-full flex items-center justify-center bg-[#F4F6F9] overflow-hidden min-h-[calc(100vh-140px)] lg:min-h-[calc(100vh)]  ">
+    <div className="mt-[90px] relative w-full flex items-center justify-center bg-[#F4F6F9] overflow-hidden min-h-[calc(100vh-140px)] lg:min-h-[calc(100vh)]  ">
       <div
         className="absolute inset-0 z-0 bg-[#3C50A6] 
              [clip-path:polygon(0_0,0%_0,120%_100%,0%_100%)] 

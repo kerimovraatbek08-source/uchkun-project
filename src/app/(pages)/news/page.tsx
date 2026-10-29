@@ -2,7 +2,7 @@ import { NewsBanner, NewsCard } from "@/widgets";
 
 const page = () => {
   return (
-    <div>
+    <div className="mt-[90px]">
       <NewsBanner />
       <NewsCard />
     </div>

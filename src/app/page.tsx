@@ -4,6 +4,7 @@ import { DirectionsSection } from '@/widgets/home-sections/directions/Directions
 import { NewsSection } from '@/widgets/home-sections/news/NewsSection';
 
 export default function Home() {
+  // throw new error('Тестовая ошибка')
   return (
     <main className="home">
       <Hero />
