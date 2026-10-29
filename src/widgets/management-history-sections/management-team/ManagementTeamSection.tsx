@@ -68,7 +68,7 @@ export const ManagementTeamSection: FC<ManagementTeamSectionProps> = ({
           </a>
         ) : (
           <a
-            href="/management-team"
+            href="/management-history/management-team"
             className="group flex items-center gap-[10px] text-[24px] sm:text-[28px] font-semibold text-custom-primary leading-none mt-[8px] hover:opacity-80 transition-opacity shrink-0"
           >
             <span>

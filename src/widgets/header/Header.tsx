@@ -8,8 +8,8 @@ const items = [
   { label: 'О нас', href: '/about', dropdown: true },
   { label: 'Деятельность', href: '/#directions', dropdown: true },
   { label: 'Новости', href: '/news', dropdown: false },
-  { label: 'Контакты', href: '/#contacts', dropdown: false },
-  { label: 'Вакансии', href: '/#vacancies', dropdown: false },
+  { label: 'Контакты', href: '/contacts', dropdown: false },
+  { label: 'Вакансии', href: '/vacancies', dropdown: false },
 ] as const;
 
 const languages = [
@@ -20,7 +20,7 @@ const languages = [
 
 export const Header = () => {
   const pathname = usePathname();
-  const isHome = pathname === '/';
+  const isTransparent = pathname !== '/search';
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState('ru');
@@ -90,7 +90,7 @@ export const Header = () => {
   }, []);
 
   const CloseIcon = () => <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
-  const arrow = isHome ? '64dec.svg' : 'fc7b8.svg';
+  const arrow = isTransparent ? '64dec.svg' : 'fc7b8.svg';
 
   const renderResponsiveItems = (variant: "tablet" | "mobile") => (
           <div className={variant === "tablet" ? "ml-[103px] flex w-[177px] shrink-0 flex-col items-start gap-[23px]" : "ml-[calc(50%-50px)] flex w-[190px] max-w-[calc(100%-20px)] shrink-0 flex-col items-start gap-[8px] self-start"}>
@@ -113,7 +113,7 @@ export const Header = () => {
                         ).map(subitem => (
                           <Link
                             key={subitem}
-                            href={item.href}
+                            href={subitem === 'Управление и история' ? '/management-history' : item.href}
                             onClick={() => { setMenuOpen(false); setExpanded(null); }}
                             className="block w-full whitespace-normal break-normal py-[5px] text-left text-[14px] hover:underline focus-visible:outline-2 focus-visible:outline-white"
                           >
@@ -130,8 +130,8 @@ export const Header = () => {
   );
 
   return (
-    <header className={`absolute inset-x-0 top-0 z-[100] isolate w-full overflow-visible font-sans ${isHome ? 'text-[#f6f6f6]' : 'rounded-b-[10px] bg-[#fffffe] text-[#010016]'}`}>
-      <div className="mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between px-[16px] min-[601px]:h-[84px] min-[601px]:px-[24px] min-[1100px]:relative min-[1100px]:px-[80px]">
+    <header className={`container absolute inset-x-0 top-0 z-[100] isolate w-full overflow-visible font-sans ${isTransparent ? 'text-[#f6f6f6]' : 'rounded-b-[10px] bg-[#fffffe] text-[#010016]'}`}>
+      <div className="mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between  min-[601px]:h-[84px] min-[1100px]:relative">
         <Link href="/" aria-label="Учкун — главная" className="shrink-0">
           <img src="/figma/4f8d6.svg" alt="Учкун" width={136} height={32} className="h-[32px] w-[136px]" />
         </Link>
@@ -145,17 +145,17 @@ export const Header = () => {
                     {item.label} {expanded === item.label ? <CloseIcon /> : <img src={`/figma/${arrow}`} width={14} height={8} alt="" />}
                   </button>
                   {expanded === item.label && (
-                    <div className={`absolute left-0 top-[43px] z-[120] flex min-w-[230px] flex-col gap-[8px] whitespace-normal bg-transparent pt-[3px] text-[14px] font-medium leading-[1.25] drop-shadow-[0_1px_2px_rgba(0,0,0,.35)] ${isHome ? 'text-white' : 'text-[#010016]'}`}>
+                    <div className={`absolute left-0 top-[43px] z-[120] flex min-w-[230px] flex-col gap-[8px] whitespace-normal bg-transparent pt-[3px] text-[14px] font-medium leading-[1.25] drop-shadow-[0_1px_2px_rgba(0,0,0,.35)] ${isTransparent ? 'text-white' : 'text-[#010016]'}`}>
                       {item.label === 'Деятельность' ? (
                         <>
-                          <Link href="/#directions" onClick={() => setExpanded(null)} className="hover:underline">Документы и идентификация</Link>
+                          <Link href="/document" onClick={() => setExpanded(null)} className="hover:underline">Документы и идентификация</Link>
                           <Link href="/#directions" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">Защищенная полиграфия</Link>
-                          <Link href="/#directions" onClick={() => setExpanded(null)} className="hover:underline">Маркировка</Link>
+                          <Link href="/marking" onClick={() => setExpanded(null)} className="hover:underline">Маркировка</Link>
                           <Link href="/#directions" onClick={() => setExpanded(null)} className="hover:underline">Печать книги</Link>
                         </>
                       ) : (
                         <>
-                          <Link href="/about" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">Управление и история</Link>
+                          <Link href="/management-history" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">Управление и история</Link>
                           <Link href="/about" onClick={() => setExpanded(null)} className="hover:underline">О предприятии</Link>
                         </>
                       )}
@@ -171,7 +171,7 @@ export const Header = () => {
 
         <div className="ml-auto hidden h-[46px] shrink-0 items-center gap-[20px] min-[601px]:flex">
           <Link href="/search" aria-label="Перейти на страницу поиска" className="flex h-[46px] w-[24px] items-center justify-center focus-visible:outline-2 focus-visible:outline-[#cb9a42]">
-            <img src={`/figma/${isHome ? '3f532.svg' : 'a115d.svg'}`} width={24} height={24} alt="" />
+            <img src={`/figma/${isTransparent ? '3f532.svg' : 'a115d.svg'}`} width={24} height={24} alt="" />
           </Link>
           <div className="relative">
             <button type="button" aria-label="Выбрать язык" aria-expanded={languageOpen} onClick={() => setLanguageOpen(value => !value)} className="flex h-[46px] items-center gap-[4px] text-[18px] font-semibold focus-visible:outline-2 focus-visible:outline-[#cb9a42]">
@@ -199,7 +199,7 @@ export const Header = () => {
           onClick={() => { setMenuOpen(true); setExpanded(null); setLanguageOpen(false); }}
           className={`relative z-[80] ml-[20px] flex h-[30px] w-[30px] shrink-0 items-center justify-center focus-visible:outline-2 focus-visible:outline-[#cb9a42] min-[601px]:hidden ${menuOpen ? "invisible pointer-events-none" : ""}`}
         >
-          <span aria-hidden="true" className={`flex h-[24px] w-[26px] flex-col justify-between py-[4px] ${isHome ? 'text-white' : 'text-[#111827]'}`}>
+          <span aria-hidden="true" className={`flex h-[24px] w-[26px] flex-col justify-between py-[4px] ${isTransparent ? 'text-white' : 'text-[#111827]'}`}>
             <span className="block h-[2px] w-full rounded-full bg-current" />
             <span className="block h-[2px] w-full rounded-full bg-current" />
             <span className="block h-[2px] w-full rounded-full bg-current" />
@@ -214,7 +214,7 @@ export const Header = () => {
           onClick={() => { setMenuOpen(true); setExpanded(null); setLanguageOpen(false); }}
           className={`relative z-[80] ml-[20px] hidden h-[46px] w-[46px] shrink-0 items-center justify-center focus-visible:outline-2 focus-visible:outline-[#cb9a42] min-[601px]:flex min-[1100px]:hidden ${menuOpen ? "invisible pointer-events-none" : ""}`}
         >
-          <span aria-hidden="true" className={`flex h-[30px] w-[36px] flex-col justify-between py-[4px] ${isHome ? 'text-white' : 'text-[#111827]'}`}>
+          <span aria-hidden="true" className={`flex h-[30px] w-[36px] flex-col justify-between py-[4px] ${isTransparent ? 'text-white' : 'text-[#111827]'}`}>
             <span className="block h-[3px] w-full rounded-full bg-current" />
             <span className="block h-[3px] w-full rounded-full bg-current" />
             <span className="block h-[3px] w-full rounded-full bg-current" />
