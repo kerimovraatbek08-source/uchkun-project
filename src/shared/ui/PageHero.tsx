@@ -18,31 +18,29 @@ export const PageHero = ({ title, description, bgImage }: PageHeroProps) => {
       <div className="absolute inset-0 z-0 pointer-events-none bg-[#012750]/50 sm:bg-gradient-to-r sm:from-[#012750]/[0.86] sm:from-[35%] sm:to-transparent sm:to-[50%] lg:hidden" />
 
       <div className="relative z-10 container pt-[100px] lg:pt-[120px]">
-        <div>
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[14px] sm:text-[18px] text-white/[0.79] leading-none mb-6 sm:mb-9">
-            <Link href="/" className="hover:text-white transition-colors">
-              Главная
-            </Link>
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[14px] sm:text-[18px text-white/[0.79] leading-none mb-6 sm:mb-9">
+          <Link href="/" className="hover:text-white transition-colors">
+            Главная
+          </Link>
 
-            <span className="w-6 h-[1px] bg-white/[0.79]"></span>
+          <span className="w-6 h-[1px] bg-white/[0.79]"></span>
 
-            <Link href="/about" className="hover:text-white transition-colors">
-              О нас
-            </Link>
+          <Link href="/about" className="hover:text-white transition-colors">
+            О нас
+          </Link>
 
-            <span className="w-6 h-[1px] bg-white/[0.79]"></span>
+          <span className="w-6 h-[1px] bg-white/[0.79]"></span>
 
-            <span>Управление и история</span>
-          </div>
-
-          <h1 className="text-[42px] sm:text-[48px] lg:text-[60px] font-semibold text-white leading-[1.15] mb-8 sm:mb-12">
-            {title}
-          </h1>
-
-          <p className="text-[16px] sm:text-[18px] lg:text-[24px] text-white font-normal leading-[1.4] max-w-[450px]">
-            {description}
-          </p>
+          <span>Управление и история</span>
         </div>
+
+        <h1 className="text-[42px] sm:text-[48px] lg:text-[60px] font-semibold text-white leading-[1.15] mb-8 sm:mb-12">
+          {title}
+        </h1>
+
+        <p className="text-[16px] sm:text-[18px] lg:text-[24px] text-white font-normal leading-[1.4] max-w-[450px]">
+          {description}
+        </p>
       </div>
     </div>
   );
