@@ -1,16 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-
-const items = [
-  { label: 'О нас', href: '/enterprise', dropdown: true },
-  { label: 'Деятельность', href: '/#directions', dropdown: true },
-  { label: 'Новости', href: '/news', dropdown: false },
-  { label: 'Контакты', href: '/contacts', dropdown: false },
-  { label: 'Вакансии', href: '/vacancies', dropdown: false },
-] as const;
+import { useTranslations } from 'next-intl';
 
 const languages = [
   { code: 'ru', label: 'Ru', name: 'Русский' },
@@ -25,18 +18,41 @@ const solidPages = [
   '/vacancies',
   '/management-history',
   '/document',
-  // сюда можно добавлять другие страницы, где нужен белый фон
+  '/enterprise'
 ];
 
 export const Header = () => {
+  const t = useTranslations('Navigation');
   const pathname = usePathname();
+  const router = useRouter();
   const isSolid = solidPages.includes(pathname);
 
   const isTransparent = isSolid;
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState('ru');
+  
+  const [selectedLanguage, setSelectedLanguage] = useState(() => {
+    if (typeof document === 'undefined') return 'ru';
+    const match = document.cookie.match(/(^|;)\s*locale\s*=\s*([^;]+)/);
+    return match ? match[2] : 'ru';
+  });
+  
   const [expanded, setExpanded] = useState<string | null>(null);
+
+  const items = [
+    { label: t('about'), href: '/enterprise', dropdown: true },
+    { label: t('activities'), href: '/#directions', dropdown: true },
+    { label: t('news'), href: '/news', dropdown: false },
+    { label: t('contacts'), href: '/contacts', dropdown: false },
+    { label: t('vacancies'), href: '/vacancies', dropdown: false },
+  ] as const;
+
+  const handleLanguageChange = (code: string) => {
+    document.cookie = `locale=${code}; path=/; max-age=31536000; SameSite=Lax`;
+    setSelectedLanguage(code);
+    setLanguageOpen(false);
+        router.refresh();
+  };
 
   useEffect(() => {
     const escape = (event: KeyboardEvent) => {
@@ -68,7 +84,6 @@ export const Header = () => {
       htmlOverflow: html.style.overflow,
     };
 
-    // Fixed body prevents background scrolling on iOS Safari as well.
     body.style.position = 'fixed';
     body.style.top = `-${scrollY}px`;
     body.style.left = '0';
@@ -105,45 +120,53 @@ export const Header = () => {
   const arrow = isTransparent ? '64dec.svg' : 'fc7b8.svg';
 
   const renderResponsiveItems = (variant: "tablet" | "mobile") => (
-          <div className={variant === "tablet" ? "ml-[103px] flex w-[177px] shrink-0 flex-col items-start gap-[23px]" : "ml-[calc(50%-50px)] flex w-[190px] max-w-[calc(100%-20px)] shrink-0 flex-col items-start gap-[8px] self-start"}>
-            {items.map(item => (
-              <div key={item.label} className="w-full min-w-0 shrink-0 text-left">
-                {item.dropdown ? (
-                  <>
-                    <button type="button" aria-expanded={expanded === item.label} onClick={() => setExpanded(current => current === item.label ? null : item.label)} className="flex h-[32px] min-h-[32px] w-full touch-manipulation items-center justify-start gap-[5px] whitespace-nowrap rounded-md bg-transparent px-[10px] text-[16px] text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white min-[601px]:text-[20px]">
-                      {item.label} {expanded === item.label ? <CloseIcon /> : <img src="/figma/64dec.svg" width={12} height={8} alt="" />}
-                    </button>
-                    {expanded === item.label && (
-                      <div
-                        role="group"
-                        aria-label={`Подразделы: ${item.label}`}
-                        className="relative z-10 w-[220px] max-w-[calc(100vw-32px)] shrink-0 overflow-visible py-[8px] pl-[10px] text-left text-[14px] leading-[1.45] text-white animate-[submenu-in_220ms_ease-out] min-[601px]:w-[240px]"
-                      >
-                        {(item.label === 'Деятельность'
-                          ? ['Документы и идентификация', 'Защищённая полиграфия', 'Маркировка', 'Печать книги']
-                          : ['Управление и история', 'О предприятии']
-                        ).map(subitem => (
-                          <Link
-                            key={subitem}
-                            href={subitem === 'Управление и история' ? '/management-history' : item.href}
-                            onClick={() => { setMenuOpen(false); setExpanded(null); }}
-                            className="block w-full whitespace-normal break-normal py-[5px] text-left text-[14px] hover:underline focus-visible:outline-2 focus-visible:outline-white"
-                          >
-                            {subitem}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                ) : <Link href={item.href} onClick={() => setMenuOpen(false)} className="flex h-[32px] min-h-[32px] w-full items-center justify-start whitespace-nowrap px-[10px] focus:outline-none focus-visible:underline min-[601px]:text-[20px]">{item.label}</Link>}
-              </div>
-            ))}
-          </div>
+    <div className={variant === "tablet" ? "ml-[103px] flex w-[177px] shrink-0 flex-col items-start gap-[23px]" : "ml-[calc(50%-50px)] flex w-[190px] max-w-[calc(100%-20px)] shrink-0 flex-col items-start gap-[8px] self-start"}>
+      {items.map(item => (
+        <div key={item.label} className="w-full min-w-0 shrink-0 text-left">
+          {item.dropdown ? (
+            <>
+              <button type="button" aria-expanded={expanded === item.label} onClick={() => setExpanded(current => current === item.label ? null : item.label)} className="flex h-[32px] min-h-[32px] w-full touch-manipulation items-center justify-start gap-[5px] whitespace-nowrap rounded-md bg-transparent px-[10px] text-[16px] text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white min-[601px]:text-[20px]">
+                {item.label} {expanded === item.label ? <CloseIcon /> : <img src="/figma/64dec.svg" width={12} height={8} alt="" />}
+              </button>
+              {expanded === item.label && (
+                <div
+                  role="group"
+                  aria-label={`Подразделы: ${item.label}`}
+                  className="relative z-10 w-[220px] max-w-[calc(100vw-32px)] shrink-0 overflow-visible py-[8px] pl-[10px] text-left text-[14px] leading-[1.45] text-white animate-[submenu-in_220ms_ease-out] min-[601px]:w-[240px]"
+                >
+                  {(item.label === t('activities')
+                    ? [
+                        { name: t('sub_docs'), href: '/document' },
+                        { name: t('sub_secure_print'), href: '/#directions' },
+                        { name: t('sub_marking'), href: '/marking' },
+                        { name: t('sub_book_print'), href: '/#directions' },
+                      ]
+                    : [
+                        { name: t('sub_management'), href: '/management-history' },
+                        { name: t('sub_enterprise'), href: '/enterprise' },
+                      ]
+                  ).map(subitem => (
+                    <Link
+                      key={subitem.name}
+                      href={subitem.href}
+                      onClick={() => { setMenuOpen(false); setExpanded(null); }}
+                      className="block w-full whitespace-normal break-normal py-[5px] text-left text-[14px] hover:underline focus-visible:outline-2 focus-visible:outline-white"
+                    >
+                      {subitem.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : <Link href={item.href} onClick={() => setMenuOpen(false)} className="flex h-[32px] min-h-[32px] w-full items-center justify-start whitespace-nowrap px-[10px] focus:outline-none focus-visible:underline min-[601px]:text-[20px]">{item.label}</Link>}
+        </div>
+      ))}
+    </div>
   );
 
   return (
     <header className={`absolute inset-x-0 top-0 z-[100] isolate w-full overflow-visible font-sans ${isTransparent ? 'text-[#f6f6f6]' : 'rounded-b-[10px] bg-[#fffffe] text-[#010016]'}`}>
-      <div className="container mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between  min-[601px]:h-[84px] min-[1100px]:relative">
+      <div className="container mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between min-[601px]:h-[84px] min-[1100px]:relative">
         <Link href="/" aria-label="Учкун — главная" className="shrink-0">
           <img src="/figma/4f8d6.svg" alt="Учкун" width={136} height={32} className="h-[32px] w-[136px]" />
         </Link>
@@ -158,17 +181,17 @@ export const Header = () => {
                   </button>
                   {expanded === item.label && (
                     <div className={`absolute left-0 top-[43px] z-[120] flex min-w-[230px] flex-col gap-[8px] whitespace-normal bg-transparent pt-[3px] text-[14px] font-medium leading-[1.25] drop-shadow-[0_1px_2px_rgba(0,0,0,.35)] ${isTransparent ? 'text-white' : 'text-[#010016]'}`}>
-                      {item.label === 'Деятельность' ? (
+                      {item.label === t('activities') ? (
                         <>
-                          <Link href="/document" onClick={() => setExpanded(null)} className="hover:underline">Документы и идентификация</Link>
-                          <Link href="/#directions" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">Защищенная полиграфия</Link>
-                          <Link href="/marking" onClick={() => setExpanded(null)} className="hover:underline">Маркировка</Link>
-                          <Link href="/#directions" onClick={() => setExpanded(null)} className="hover:underline">Печать книги</Link>
+                          <Link href="/document" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_docs')}</Link>
+                          <Link href="/#directions" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">{t('sub_secure_print')}</Link>
+                          <Link href="/marking" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_marking')}</Link>
+                          <Link href="/#directions" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_book_print')}</Link>
                         </>
                       ) : (
                         <>
-                          <Link href="/management-history" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">Управление и история</Link>
-                          <Link href="/enterprise" onClick={() => setExpanded(null)} className="hover:underline">О предприятии</Link>
+                          <Link href="/management-history" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">{t('sub_management')}</Link>
+                          <Link href="/enterprise" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_enterprise')}</Link>
                         </>
                       )}
                     </div>
@@ -193,7 +216,7 @@ export const Header = () => {
             {languageOpen && (
               <div className="absolute right-0 top-[48px] z-[80] w-[155px] rounded-[10px] bg-[#111827] p-[8px] text-white shadow-lg">
                 {languages.map(item => (
-                  <button key={item.code} type="button" aria-pressed={selectedLanguage === item.code} onClick={() => { setSelectedLanguage(item.code); setLanguageOpen(false); }} className="block w-full rounded px-3 py-2 text-left text-[14px] hover:bg-white/10">
+                  <button key={item.code} type="button" aria-pressed={selectedLanguage === item.code} onClick={() => handleLanguageChange(item.code)} className="block w-full rounded px-3 py-2 text-left text-[14px] hover:bg-white/10">
                     {item.label} · {item.name}
                   </button>
                 ))}
@@ -234,7 +257,6 @@ export const Header = () => {
         </button>
       </div>
 
-
       {menuOpen && (
         <button
           type="button"
@@ -267,7 +289,7 @@ export const Header = () => {
               key={item.code}
               type="button"
               aria-pressed={selectedLanguage === item.code}
-              onClick={() => setSelectedLanguage(item.code)}
+              onClick={() => handleLanguageChange(item.code)}
               className={`flex h-[40px] min-w-[40px] items-center justify-center rounded-[10px] px-[8px] text-white ${selectedLanguage === item.code ? 'border border-white text-[20px]' : 'text-[24px]'}`}
             >
               {item.label}
@@ -276,6 +298,7 @@ export const Header = () => {
         </div>
         {renderResponsiveItems("mobile")}
       </nav>
+
       <nav
         id="uchkun-tablet-menu"
         aria-label="Планшетная навигация"

@@ -1,0 +1,15 @@
+{
+  "Navigation": {
+    "about": "Биз жөнүндө",
+    "activities": "Ишмердүүлүк",
+    "news": "Жаңылыктар",
+    "contacts": "Байланыштар",
+    "vacancies": "Бош орундар",
+    "sub_docs": "Документтер жана идентификация",
+    "sub_secure_print": "Корголгон полиграфия",
+    "sub_marking": "Маркировка",
+    "sub_book_print": "Китеп басып чыгаруу",
+    "sub_management": "Башкаруу жана тарых",
+    "sub_enterprise": "Ишкана жөнүндө"
+  }
+}
