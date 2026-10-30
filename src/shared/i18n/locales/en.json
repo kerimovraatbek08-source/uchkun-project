@@ -1,0 +1,15 @@
+{
+  "Navigation": {
+    "about": "About us",
+    "activities": "Activities",
+    "news": "News",
+    "contacts": "Contacts",
+    "vacancies": "Vacancies",
+    "sub_docs": "Documents & Identification",
+    "sub_secure_print": "Secured Printing",
+    "sub_marking": "Marking",
+    "sub_book_print": "Book Printing",
+    "sub_management": "Management & History",
+    "sub_enterprise": "About the Enterprise"
+  }
+}
