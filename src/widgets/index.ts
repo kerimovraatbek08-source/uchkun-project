@@ -10,3 +10,5 @@ export { VacanciesCard } from "./vacancies-sections/vacancies-card/VacanciesCard
 export { LabelingCenter } from "./marking-sections/LabelingCenter";
 export { default as FlagmanSection } from "./priting-section/flagman/FlagmanSection";
 export { Info } from "./priting-section/info-section/Info";
+
+export { Preloader } from "./preloader/Preloader";

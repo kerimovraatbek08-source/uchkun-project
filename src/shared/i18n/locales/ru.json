@@ -1,0 +1,21 @@
+{
+  "Navigation": {
+    "about": "О нас",
+    "activities": "Деятельность",
+    "news": "Новости",
+    "contacts": "Контакты",
+    "vacancies": "Вакансии",
+    "sub_docs": "Документы и идентификация",
+    "sub_secure_print": "Защищенная полиграфия",
+    "sub_marking": "Маркировка",
+    "sub_book_print": "Печать книги",
+    "sub_management": "Управление и история",
+    "sub_enterprise": "О предприятии"
+  },
+  "Hero": {
+    "button": "Подробнее"
+  },
+  "Marking": {
+    "button": "Напишите нам"
+  }
+}
