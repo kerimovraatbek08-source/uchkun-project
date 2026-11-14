@@ -33,13 +33,13 @@ export default async function RootLayout({
     <html lang="ru" className={cn("h-full antialiased", inter.variable)}>
       <body className="flex min-h-dvh flex-col">
         <Preloader />
-          <NextIntlClientProvider messages={messages}>
-        <QueryProvider>
+        <NextIntlClientProvider messages={messages}>
+          <QueryProvider>
             <Header />
             {children}
             <Footer />
-        </QueryProvider>
-          </NextIntlClientProvider>
+          </QueryProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
