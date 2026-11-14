@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 export function Preloader() {
   const [progress, setProgress] = useState(0);
@@ -8,97 +9,136 @@ export function Preloader() {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    // Имитация плавного прогресса загрузки от 0 до 100%
+    document.body.style.overflow = "hidden";
+
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => setIsFading(true), 200); // Запуск анимации исчезновения
-          setTimeout(() => setIsVisible(false), 700); // Полное удаление из DOM
           return 100;
         }
+
         return prev + Math.floor(Math.random() * 8) + 4;
       });
-    }, 80);
+    }, 60);
 
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    if (progress >= 100) {
+      const fadeTimer = setTimeout(() => setIsFading(true), 200);
+
+      const hideTimer = setTimeout(() => {
+        setIsVisible(false);
+        document.body.style.overflow = "unset";
+      }, 900);
+
+      return () => {
+        clearTimeout(fadeTimer);
+        clearTimeout(hideTimer);
+      };
+    }
+  }, [progress]);
 
   if (!isVisible) return null;
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-white overflow-hidden transition-opacity duration-700 ${
+      className={`fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-white transition-opacity duration-700 ${
         isFading ? "opacity-0" : "opacity-100"
       }`}
     >
-      {/* Декоративные элементы по углам */}
-      
-      {/* Верхний левый угол: плавная линия с точкой */}
-      <div className="absolute top-0 left-0 w-64 h-64 pointer-events-none">
-        <svg className="w-full h-full text-[#002aa5]" viewBox="0 0 200 200" fill="none">
-          <path d="M-20 40 Q 70 40, 110 130" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="61" cy="62" r="4" fill="currentColor" />
+      <div className="pointer-events-none absolute z-20 top-[-70px] left-[-25px] md:top-[-50px] md:left-0">
+        <svg
+          className="w-[200px] h-[200px] lg:w-[300px] lg:h-[300px] rotate-180 text-[#00249C]"
+          viewBox="0 0 200 200"
+          fill="none"
+        >
+          <path
+            d="M 0 400 A 340 300 0 0 1 300 -15"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <circle cx="80" cy="67" r="8" fill="#3367D6" />
         </svg>
       </div>
 
-      {/* Верхний правый угол: пересекающиеся синие полупрозрачные круги */}
-      <div className="absolute -top-16 -right-16 w-96 h-96 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-[#d0dbfc] opacity-60 blur-xl" />
-        <div className="absolute top-8 right-8 w-80 h-80 rounded-full bg-[#3b6fe8] opacity-25" />
-        <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-[#1b44b8] opacity-40" />
+      <div>
+        <div className="pointer-events-none absolute z-20 -top-[600px] -right-[350px] md:top-[-580px] md:-right-[250px] lg:-top-[450px] lg:-right-[250px]">
+          <div className="w-[690px] h-[690px] rounded-full bg-[#00249C33]" />
+        </div>
+        <div className="pointer-events-none absolute z-20 -top-[440px] -right-[520px] md:-top-[420px] md:-right-[470px] lg:-top-[150px] lg:-right-[480px]">
+          <div className="w-[661px] h-[661px] rounded-full bg-[#00249C99] opacity-90" />
+        </div>
       </div>
 
-      {/* Нижний левый угол: синие круги */}
-      <div className="absolute -bottom-16 -left-16 w-80 h-80 pointer-events-none overflow-hidden">
-        <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-[#d0dbfc] opacity-70 blur-md" />
-        <div className="absolute bottom-4 left-4 w-52 h-52 rounded-full bg-[#3b6fe8] opacity-30" />
+      <div>
+        <div className="pointer-events-none absolute z-20 -bottom-[450px] -left-[550px] md:-bottom-[450px] md:-left-[450px] lg:-bottom-[300px] lg:-left-[480px]">
+          <div className="w-[690px] h-[690px] rounded-full bg-[#00249C33]" />
+        </div>
+        <div className="pointer-events-none absolute z-20 -bottom-[580px] -left-[350px] md:-bottom-[570px] md:-left-[200px] lg:-bottom-[550px] lg:-left-[200px]">
+          <div className="w-[661px] h-[661px] rounded-full bg-[#00249C99] opacity-90" />
+        </div>
       </div>
 
-      {/* Нижний правый угол: плавная линия с точкой */}
-      <div className="absolute bottom-0 right-0 w-64 h-64 pointer-events-none">
-        <svg className="w-full h-full text-[#002aa5]" viewBox="0 0 200 200" fill="none">
-          <path d="M220 160 Q 130 160, 90 70" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="139" cy="138" r="4" fill="currentColor" />
+      <div className="pointer-events-none absolute z-20 -bottom-[16px] right-0">
+        <svg
+          className="w-[200px] h-[200px] lg:w-[300px] lg:h-[300px] rotate-10 text-[#00249C]"
+          viewBox="0 0 200 200"
+          fill="none"
+        >
+          <path
+            d="M 35 400 A 320 320 0 0 1 400 30"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <circle cx="115" cy="130" r="8" fill="#3367D6" />
         </svg>
       </div>
 
-      {/* Центральный блок лоадера */}
       <div className="relative flex flex-col items-center justify-center">
-        {/* Стопка концентрических кругов и вращающееся кольцо */}
-        <div className="relative w-36 h-36 flex items-center justify-center">
-          {/* Внутренние многослойные синие круги */}
-          <div className="absolute w-28 h-28 rounded-full bg-gradient-to-tr from-blue-400 to-blue-600 flex items-center justify-center shadow-inner p-2.5">
-            <div className="w-20 h-20 rounded-full bg-blue-700 flex items-center justify-center shadow-md">
-              <div className="w-12 h-12 rounded-full bg-blue-900 shadow-inner" />
-            </div>
+        <div className="relative flex items-center justify-center w-[130px] h-[130px] md:w-[154px] md:h-[154px] lg:w-[220px] lg:h-[220px]">
+          <div className="pointer-events-none absolute z-0 flex items-center justify-center w-[355px] h-[355px] md:w-[420px] md:h-[420px] lg:w-[600px] lg:h-[600px]">
+            <Image
+              src="/кргу.gif"
+              alt="Loading..."
+              width={600}
+              height={600}
+              unoptimized
+              className="w-full h-full object-contain mix-blend-multiply"
+            />
           </div>
 
-          {/* Внешнее анимированное кольцо с точкой */}
-          <div className="absolute inset-0 animate-spin" style={{ animationDuration: "2.5s" }}>
-            <svg className="w-full h-full text-[#002aa5]" viewBox="0 0 100 100" fill="none">
+          <div
+            className="pointer-events-none absolute z-30 animate-spin -inset-[6px] md:-inset-[7px] lg:-inset-[10px]"
+            style={{ animationDuration: "2.5s", animationDirection: "reverse" }}
+          >
+            <svg
+              className="w-full h-full text-[#00249C]"
+              viewBox="0 0 100 100"
+              fill="none"
+            >
               <circle
                 cx="50"
                 cy="50"
                 r="44"
                 stroke="currentColor"
-                strokeWidth="2.5"
-                strokeDasharray="210"
+                strokeWidth="1.25"
+                strokeDasharray="260"
                 strokeDashoffset="65"
                 strokeLinecap="round"
               />
-              {/* Точка на конце дуги */}
-              <circle cx="94" cy="50" r="3.5" fill="currentColor" />
+              <circle cx="94" cy="50" r="3" fill="currentColor" />
             </svg>
           </div>
         </div>
 
-        {/* Индикатор процентов и подпись */}
-        <div className="mt-6 text-center">
-          <div className="text-[30px] font-bold tracking-tight text-[#002aa5]">
+        <div className="relative z-30 mt-[10px] text-center">
+          <div className="text-[26px] md:text-[30px] lg:text-[40px] font-semibold text-[#00249C]">
             {Math.min(progress, 100)}%
           </div>
-          <div className="text-[15px] font-medium text-[#002aa5] tracking-wide mt-0.5">
+          <div className="text-[22px] md:text-[24px] lg:text-[32px] font-medium text-[#00249C]">
             Загрузка
           </div>
         </div>
