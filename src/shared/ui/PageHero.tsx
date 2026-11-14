@@ -21,44 +21,43 @@ export const PageHero = ({
 }: PageHeroProps) => {
   return (
     <div
-      className="relative w-full min-h-[552px] sm:min-h-[587px] lg:min-h-[554px] flex flex-col bg-cover bg-center"
+      className="relative flex min-h-[552px] w-full flex-col bg-cover bg-center sm:min-h-[587px] lg:min-h-[554px]"
       style={{ backgroundImage: `url(${bgImage})` }}
     >
-      <div className="absolute inset-0 bg-black/30 pointer-events-none" />
+      <div className="pointer-events-none absolute inset-0 bg-black/30" />
 
       <div
-        className="
-          absolute inset-0 z-0 pointer-events-none 
-          bg-gradient-to-r 
-          from-[#012750]/95 via-[#012750]/60 to-transparent 
-          lg:from-[#012750]/90 lg:via-[#012750]/40 lg:to-transparent
-        "
+        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#012750]/95 via-[#012750]/60 to-transparent lg:from-[#012750]/90 lg:via-[#012750]/40 lg:to-transparent"
       />
 
-      <div className="relative z-10 container pt-[100px] lg:pt-[120px]">
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[14px] sm:text-[18px text-white/[0.79] leading-none mb-6 sm:mb-9">
-          <Link href="/" className="hover:text-white transition-colors">
-            Главная
-          </Link>
+      <div className="container relative z-10 pt-[100px] lg:pt-[120px]">
+        <div>
+          <div className="mb-6 flex flex-wrap items-center gap-3 text-[14px] leading-none text-white/[0.79] sm:mb-9 sm:gap-4 sm:text-[18px]">
+            <Link href="/" className="transition-colors hover:text-white">
+              Главная
+            </Link>
 
-          <span className="w-6 h-[1px] bg-white/[0.79]"></span>
+            {breadcrumbs.map((item, index) => (
+              <React.Fragment key={`${item.href}-${index}`}>
+                <div className="h-[1px] w-[24px] bg-[#D9D9D9]" />
+                <Link
+                  href={item.href}
+                  className="flex items-center justify-center gap-3 transition-colors hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              </React.Fragment>
+            ))}
+          </div>
 
-          <Link href="/about" className="hover:text-white transition-colors">
-            О нас
-          </Link>
+          <h1 className="mb-8 text-[42px] font-semibold leading-[1.15] text-white sm:mb-12 sm:text-[48px] lg:text-[60px]">
+            {title}
+          </h1>
 
-          <span className="w-6 h-[1px] bg-white/[0.79]"></span>
-
-          <span>Управление и история</span>
+          <p className="max-w-[450px] text-[16px] font-normal leading-[1.4] text-white sm:text-[18px] lg:text-[24px]">
+            {description}
+          </p>
         </div>
-
-        <h1 className="text-[42px] sm:text-[48px] lg:text-[60px] font-semibold text-white leading-[1.15] mb-8 sm:mb-12">
-          {title}
-        </h1>
-
-        <p className="text-[16px] sm:text-[18px] lg:text-[24px] text-white font-normal leading-[1.4] max-w-[450px]">
-          {description}
-        </p>
       </div>
     </div>
   );

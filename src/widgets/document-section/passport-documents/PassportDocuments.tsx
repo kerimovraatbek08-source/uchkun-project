@@ -194,11 +194,7 @@ const PassportDocuments = () => {
             alt="Выпуск паспортов и ID-карт"
             fill
             priority
-            sizes="
-              (max-width: 500px) 100vw,
-              (max-width: 1023px) 55vw,
-              50vw
-            "
+            sizes="(max-width: 500px) 100vw, (max-width: 1023px) 55vw, 50vw"
             className="object-cover"
           />
         </section>

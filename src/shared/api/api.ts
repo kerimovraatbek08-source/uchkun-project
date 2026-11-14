@@ -13,8 +13,8 @@ export const $api = axios.create({
 
 const getLocaleCookie = () => {
   if (typeof window !== "undefined") {
-    const match = document.cookie.match(new RegExp("(^| )locale=([^;]+)"));
-    return match ? match[2] : null;
+    const match = document.cookie.match(/(?:^|;\s*)locale=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : null;
   }
   return null;
 };
@@ -23,8 +23,14 @@ $api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const lang = getLocaleCookie() || "ru";
 
   if (config.headers) {
-    config.headers["Accept-Language"] = lang;
+    config.headers["Accept-Language"] =
+      config.headers["Accept-Language"] || lang;
   }
+
+  config.params = {
+    lang,
+    ...config.params,
+  };
 
   if (typeof window !== "undefined") {
     const token = localStorage.getItem("access_token");

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 const languages = [
   { code: 'ru', label: 'Ru', name: 'Русский' },
@@ -19,11 +19,14 @@ const solidPages = [
   '/management-history',
   '/document',
   '/enterprise',
-  '/priting'
+  '/priting',
+  '/management-history/board-of-directors',
+  '/management-history/management-team'
 ];
 
 export const Header = () => {
   const t = useTranslations('Navigation');
+  const selectedLanguage = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   const isSolid = solidPages.includes(pathname);
@@ -31,12 +34,6 @@ export const Header = () => {
   const isTransparent = isSolid;
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
-  
-  const [selectedLanguage, setSelectedLanguage] = useState(() => {
-    if (typeof document === 'undefined') return 'ru';
-    const match = document.cookie.match(/(^|;)\s*locale\s*=\s*([^;]+)/);
-    return match ? match[2] : 'ru';
-  });
   
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -50,9 +47,8 @@ export const Header = () => {
 
   const handleLanguageChange = (code: string) => {
     document.cookie = `locale=${code}; path=/; max-age=31536000; SameSite=Lax`;
-    setSelectedLanguage(code);
     setLanguageOpen(false);
-        router.refresh();
+    window.location.reload();
   };
 
   useEffect(() => {
