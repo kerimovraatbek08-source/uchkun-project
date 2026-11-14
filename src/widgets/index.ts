@@ -6,6 +6,9 @@ export { default as NewsCard } from "./news-section/card/NewsCard";
 export { default as DocumentBanner } from "./document-section/passport-documents/PassportDocuments";
 export { default as DriverDocuments } from "./document-section/driver-documents/DriverDocuments";
 export { DocumentsCard } from "./document-section/document-card/DocumentsCard";
-export {VacanciesCard} from './vacancies-sections/vacancies-card/VacanciesCard'
-export {LabelingCenter} from './marking-sections/LabelingCenter'
-export {Preloader} from './preloader/Preloader'
+export { VacanciesCard } from "./vacancies-sections/vacancies-card/VacanciesCard";
+export { LabelingCenter } from "./marking-sections/LabelingCenter";
+export { default as FlagmanSection } from "./priting-section/flagman/FlagmanSection";
+export { Info } from "./priting-section/info-section/Info";
+
+export { Preloader } from "./preloader/Preloader";

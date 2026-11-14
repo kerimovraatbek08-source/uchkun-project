@@ -11,5 +11,11 @@
     "sub_book_print": "Китеп басып чыгаруу",
     "sub_management": "Башкаруу жана тарых",
     "sub_enterprise": "Ишкана жөнүндө"
+  },
+  "Hero": {
+    "button": "Кененирээк окуу"
+  },
+  "Marking":{
+    "button":"Бизге жазуу"
   }
 }

@@ -18,7 +18,8 @@ const solidPages = [
   '/vacancies',
   '/management-history',
   '/document',
-  '/enterprise'
+  '/enterprise',
+  '/priting'
 ];
 
 export const Header = () => {
@@ -139,7 +140,7 @@ export const Header = () => {
                         { name: t('sub_docs'), href: '/document' },
                         { name: t('sub_secure_print'), href: '/#directions' },
                         { name: t('sub_marking'), href: '/marking' },
-                        { name: t('sub_book_print'), href: '/#directions' },
+                        { name: t('sub_book_print'), href: '/priting' },
                       ]
                     : [
                         { name: t('sub_management'), href: '/management-history' },
@@ -186,7 +187,7 @@ export const Header = () => {
                           <Link href="/document" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_docs')}</Link>
                           <Link href="/#directions" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">{t('sub_secure_print')}</Link>
                           <Link href="/marking" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_marking')}</Link>
-                          <Link href="/#directions" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_book_print')}</Link>
+                          <Link href="/priting" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_book_print')}</Link>
                         </>
                       ) : (
                         <>

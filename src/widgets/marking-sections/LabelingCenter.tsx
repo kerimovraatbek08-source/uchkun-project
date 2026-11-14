@@ -1,4 +1,6 @@
+import { useTranslations } from 'next-intl';
 export const LabelingCenter = () => {
+    const t = useTranslations("Marking");
     return (
         <section className="container mx-auto px-4 my-[60px] xl:my-[80px]">
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1.6fr_1fr] gap-[30px] items-start">
@@ -55,7 +57,7 @@ export const LabelingCenter = () => {
                         </div>
                         <div>
                             <button className="w-full sm:w-[174px] h-[40px] flex justify-center items-center text-[16px] text-white font-medium bg-[#00249C] rounded-[10px] hover:bg-[#001d80] transition-all shadow-sm">
-                                Написать нам
+                                {t("button")}
                             </button>
                         </div>
                     </div>

@@ -11,5 +11,11 @@
     "sub_book_print": "Печать книги",
     "sub_management": "Управление и история",
     "sub_enterprise": "О предприятии"
+  },
+  "Hero": {
+    "button": "Подробнее"
+  },
+  "Marking": {
+    "button": "Напишите нам"
   }
 }

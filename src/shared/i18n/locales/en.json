@@ -11,5 +11,11 @@
     "sub_book_print": "Book Printing",
     "sub_management": "Management & History",
     "sub_enterprise": "About the Enterprise"
+  },
+  "Hero": {
+    "button": "Detail"
+  },
+  "Marking":{
+    "button":"Write to us"
   }
 }
