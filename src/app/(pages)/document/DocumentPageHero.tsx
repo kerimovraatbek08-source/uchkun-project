@@ -21,7 +21,7 @@ export function DocumentPageHero() {
       description={data?.description}
       breadcrumbs={[
         { label: t("activities"), href: "" },
-        { label: data?.title, href: "/document" },
+        { label: `${data?.title}`, href: "/document" },
       ]}
       bgImage={bgImage}
     />

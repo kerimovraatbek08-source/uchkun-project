@@ -1,89 +1,10 @@
-import React from 'react'
+"use client"
+
+import { useVacancies } from '@/app/(pages)/vacancies/model/useVacancies';
 
 export const VacanciesCard = () => {
-    const vac = [
-        {
-            id: 1,
-            direction: "Сварщик",
-            skills: {
-                education: "Профильное образование.",
-                experience: "Опыт от 1 года.",
-                parameters: {
-                    skillOne: "Знание методов сварки.",
-                    skillTwo: "Ответственность и внимательность.",
-                    skillThree: "Сертификат сварщика.",
-                    skillFour: "Соблюдение техники безопасности."
-                }
-            }
-        },
-        {
-            id: 2,
-            direction: "Уборщица",
-            skills: {
-                education: "Образование не обязательно.",
-                experience: "Опыт уборки — преимущество.",
-                parameters: {
-                    skillOne: "Ответственность и аккуратность.",
-                    skillTwo: "Умение работать с чистящими средствами.",
-                    skillThree: "Пунктуальность.",
-                }
-            }
-        },
-        {
-            id: 3,
-            direction: "Сварщик",
-            skills: {
-                education: "Профильное образование.",
-                experience: "Опыт от 1 года.",
-                parameters: {
-                    skillOne: "Знание методов сварки.",
-                    skillTwo: "Ответственность и внимательность.",
-                    skillThree: "Сертификат сварщика.",
-                    skillFour: "Соблюдение техники безопасности."
-                }
-            }
-        },
-        {
-            id: 4,
-            direction: "Уборщица",
-            skills: {
-                education: "Образование не обязательно.",
-                experience: "Опыт уборки — преимущество.",
-                parameters: {
-                    skillOne: "Ответственность и аккуратность.",
-                    skillTwo: "Умение работать с чистящими средствами.",
-                    skillThree: "Пунктуальность.",
-                }
-            }
-        },
-        {
-            id: 5,
-            direction: "Сварщик",
-            skills: {
-                education: "Профильное образование.",
-                experience: "Опыт от 1 года.",
-                parameters: {
-                    skillOne: "Знание методов сварки.",
-                    skillTwo: "Ответственность и внимательность.",
-                    skillThree: "Сертификат сварщика.",
-                    skillFour: "Соблюдение техники безопасности."
-                }
-            }
-        },
-        {
-            id: 6,
-            direction: "Уборщица",
-            skills: {
-                education: "Образование не обязательно.",
-                experience: "Опыт уборки — преимущество.",
-                parameters: {
-                    skillOne: "Ответственность и аккуратность.",
-                    skillTwo: "Умение работать с чистящими средствами.",
-                    skillThree: "Пунктуальность.",
-                }
-            }
-        }
-    ]
+    const { data } = useVacancies();
+
     return (
         <div className="container ">
             <div className="w-auto h-auto mb-[100px]">
@@ -94,13 +15,13 @@ export const VacanciesCard = () => {
                         </li>
                     </ul>
                     <h4 className="text-center md:text-[20px] sm:text-[18px] text-[16px] font-[600]">
-                        E-mail: hr@uchkun.kg
+                        E-mail: {data?.resume_email}
                     </h4>
                 </div>
                 <div
                     className="max-w-[1280px] flex column flex-wrap justify-center lg:gap-[52px] gap-[20px] m-auto"
                 >
-                    {vac.map((item, index) => (
+                    {data?.vacancies.map((item, index) => (
                         <div
                             key={item.id}
                             className={`
@@ -128,26 +49,16 @@ export const VacanciesCard = () => {
                             <h3
                                 className="xl:text-[24px] ld:text-[20px] text-[18px] font-[400] md:pb-[27px] pb-[22px]"
                             >
-                                {item.direction}
+                                {item.title}
                             </h3>
                             <div className="lg:mb-[69px] md:mb-[55px] mb-[54px]">
                                 <ul className="text-base/5 list-disc pl-5 items-start">
-                                    <li
-                                        className="lg:text-[16px] text-[14px] font-[400]"
-                                    >
-                                        {item.skills.education}
-                                    </li>
-                                    <li
-                                        className="lg:text-[16px] text-[14px] font-[400]"
-                                    >
-                                        {item.skills.experience}
-                                    </li>
-                                    {Object.values(item.skills.parameters).map((skill, index) => (
+                                    {Object.values(item.points).map((skill) => (
                                         <li
-                                            key={index}
+                                            key={skill.id}
                                             className="lg:text-[16px] text-[14px] font-[400]"
                                         >
-                                            {skill}
+                                            {skill.text}
                                         </li>
                                     ))}
                                 </ul>
@@ -174,9 +85,9 @@ export const VacanciesCard = () => {
                                             "bg-[#00249C] text-[#fff]" :
                                             "bg-[#fff] text-[#00249C]"
                                         }
-                                `}
+                                    `}
                                 >
-                                    +996 (706) 746 747
+                                    {item.phone}
                                 </button>
                             </div>
                         </div>
