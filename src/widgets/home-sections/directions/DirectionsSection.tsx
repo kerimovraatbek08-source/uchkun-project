@@ -2,14 +2,16 @@
 
 import { companyDirections } from '@/entities/home/model/data';
 import type { HomeDirection } from "@/shared/api/fetchHome";
+import { useTranslations } from 'next-intl';
 
 type DirectionsSectionProps = { directions?: HomeDirection[] };
 
 export function DirectionsSection({ directions }: DirectionsSectionProps) {
-  const items = directions?.length ? directions : companyDirections.map((item) => ({ id: item.name, title: item.name, url: "", image: null }));
+  const t = useTranslations('Home');
+  const items = directions?.length ? directions : companyDirections.map((item, index) => ({ id: item.name, title: t(`direction${index + 1}`), url: "", image: null }));
   return (
     <section id="directions" className="mx-auto max-w-[1440px] px-[80px] pb-[63px] max-[1050px]:px-[24px] max-[1050px]:pb-[57px] max-[600px]:px-[16px] max-[600px]:py-[60px]">
-      <h2 className="mb-[32px] text-[48px] leading-[1.2] font-bold text-[#00249c] after:mt-[12px] after:block after:h-[2px] after:w-[159px] after:bg-[#cb9a42] after:content-[''] max-[1050px]:text-[40px] max-[600px]:mb-[20px] max-[600px]:text-center max-[600px]:text-[24px] max-[600px]:after:mx-auto max-[600px]:after:mt-[2px] max-[600px]:after:w-[160px]">Наши направления</h2>
+      <h2 className="mb-[32px] text-[48px] leading-[1.2] font-bold text-[#00249c] after:mt-[12px] after:block after:h-[2px] after:w-[159px] after:bg-[#cb9a42] after:content-[''] max-[1050px]:text-[40px] max-[600px]:mb-[20px] max-[600px]:text-center max-[600px]:text-[24px] max-[600px]:after:mx-auto max-[600px]:after:mt-[2px] max-[600px]:after:w-[160px]">{t('directionsTitle')}</h2>
       <div className="grid grid-cols-4 gap-[20px] max-[1050px]:grid-cols-2 max-[600px]:grid-cols-1 max-[600px]:gap-[18px]">
         {items.map((item, index) => (
           <div

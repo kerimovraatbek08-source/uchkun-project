@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 interface BreadcrumbItem {
   label: string;
@@ -22,6 +23,7 @@ export const PageHero = ({
   bgImage,
   breadcrumbs,
 }: PageHeroProps) => {
+  const t = useTranslations("Common");
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const currentBg = failedSrc === bgImage || !bgImage ? "/Фон.png" : bgImage;
 
@@ -45,7 +47,7 @@ export const PageHero = ({
         <div>
           <div className="mb-6 flex flex-wrap items-center gap-3 text-[14px] leading-none text-white/[0.79] sm:mb-9 sm:gap-4 sm:text-[18px]">
             <Link href="/" className="transition-colors hover:text-white">
-              Главная
+            {t("home")}
             </Link>
 
             {breadcrumbs.map((item, index) => (

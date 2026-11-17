@@ -1,8 +1,10 @@
 "use client"
 
 import { useVacancies } from '@/app/(pages)/vacancies/model/useVacancies';
+import { useTranslations } from 'next-intl';
 
 export const VacanciesCard = () => {
+    const t = useTranslations('Vacancies');
     const { data } = useVacancies();
 
     return (
@@ -11,7 +13,7 @@ export const VacanciesCard = () => {
                 <div className="lg:w-[262px] w-[229px] flex flex-col lg:gap-[10px] gap-[12px] md:m-[40px_auto] sm:mt-[40px] sm:mb-[45px] sm:m-auto m-[45px_auto] text-[#3C50A6]">
                     <ul className="text-center list-disc pl-5">
                         <li className="md:text-[16px] text-[14px]">
-                            Отправьте резюме по адресу:
+                            {t('sendResume')}
                         </li>
                     </ul>
                     <h4 className="text-center md:text-[20px] sm:text-[18px] text-[16px] font-[600]">
@@ -44,7 +46,7 @@ export const VacanciesCard = () => {
                             <h4
                                 className="text-[14px] font-[300] md:pb-[10px] pb-[7px]"
                             >
-                                ВАКАНСИЯ
+                                {t('vacancy')}
                             </h4>
                             <h3
                                 className="xl:text-[24px] ld:text-[20px] text-[18px] font-[400] md:pb-[27px] pb-[22px]"

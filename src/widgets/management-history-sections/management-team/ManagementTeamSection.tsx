@@ -1,5 +1,8 @@
+"use client";
+
 import { FC } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { PersonCard } from "@/shared/ui/PersonCard";
 import { BASE_URL } from "@/shared/constants/baseUrl";
 import type { PersonProps } from "../board-of-directors/BoardOfDirectorsSection";
@@ -21,11 +24,14 @@ const getImageUrl = (img?: string | null) => {
 
 export const ManagementTeamSection: FC<ManagementTeamSectionProps> = ({
   isFull = false,
-  title = "Руководящий состав",
-  allMembersLabel = "Весь состав",
+  title,
+  allMembersLabel,
   allMembersUrl = "/management-history/management-team",
   leaders = [],
 }) => {
+  const t = useTranslations("Management");
+  const sectionTitle = title ?? t("leaders");
+  const viewAllLabel = allMembersLabel ?? t("allMembers");
   const visibleLeaders = isFull ? leaders : leaders.slice(0, 4);
 
   return (
@@ -33,7 +39,7 @@ export const ManagementTeamSection: FC<ManagementTeamSectionProps> = ({
       <div className="flex justify-between items-start gap-4 mb-[30px] md:mb-[40px]">
         <div>
           <h2 className="text-[36px] sm:text-[48px] font-semibold text-custom-primary leading-[1.1] tracking-tight">
-            {title}
+            {sectionTitle}
           </h2>
           <div className="w-[57px] h-[2px] bg-custom-secondary mt-[12px] md:mt-[16px]"></div>
         </div>
@@ -56,14 +62,14 @@ export const ManagementTeamSection: FC<ManagementTeamSectionProps> = ({
                 d="M7 16l-4-4m0 0l4-4m-4 4h18"
               />
             </svg>
-            <span>Назад</span>
+            <span>{t("back")}</span>
           </Link>
         ) : (
           <Link
             href={allMembersUrl || "/management-history/management-team"}
             className="group flex items-center gap-[10px] text-[24px] sm:text-[28px] font-semibold text-custom-primary leading-none mt-[8px] hover:opacity-80 transition-opacity shrink-0"
           >
-            <span>{allMembersLabel}</span>
+            <span>{viewAllLabel}</span>
             <svg
               className="w-[25px] h-[25px] sm:w-[33px] sm:h-[33px] transform group-hover:translate-x-1 transition-transform"
               fill="none"

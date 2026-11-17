@@ -1,5 +1,8 @@
+"use client";
+
 import { FC } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { BASE_URL } from "@/shared/constants/baseUrl";
 
 export interface HistoryEventProps {
@@ -24,14 +27,15 @@ const getImageUrl = (img?: string | null) => {
 };
 
 export const HistoryEventsSection: FC<HistoryEventsSectionProps> = ({
-  title = "История",
+  title,
   events = [],
 }) => {
+  const t = useTranslations("Management");
   return (
     <section>
       <div className="mb-[40px] lg:mb-[60px]">
         <h2 className="text-[32px] sm:text-[48px] font-semibold text-custom-primary leading-none tracking-tight">
-          {title}
+          {title ?? t("history")}
         </h2>
         <div className="w-[57px] h-[2px] bg-custom-secondary mt-[12px]"></div>
       </div>

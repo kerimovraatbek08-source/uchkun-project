@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 export function Preloader() {
+  const t = useTranslations("Common");
   const [progress, setProgress] = useState(0);
   const [isFading, setIsFading] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -139,7 +141,7 @@ export function Preloader() {
             {Math.min(progress, 100)}%
           </div>
           <div className="text-[22px] md:text-[24px] lg:text-[32px] font-medium text-[#00249C]">
-            Загрузка
+            {t("loading")}
           </div>
         </div>
       </div>

@@ -4,8 +4,10 @@ import { PageHero } from "@/shared/ui/PageHero";
 import { ManagementTeamSection } from "@/widgets/management-history-sections";
 import { useLeadership, useLeadershipBanner } from "./model/useManagementTeam";
 import { BASE_URL } from "@/shared/constants/baseUrl";
+import { useTranslations } from "next-intl";
 
 export default function ManagementTeamPage() {
+  const t = useTranslations("Management");
   const { data: leaders, isLoading: isLeadersLoading } = useLeadership();
   const { data: banner, isLoading: isBannerLoading } = useLeadershipBanner();
 
@@ -26,13 +28,13 @@ export default function ManagementTeamPage() {
   return (
     <main className="w-full pb-24 bg-[#FAFAFA] overflow-hidden">
       <PageHero
-        title={banner?.title ?? "Руководящий состав"}
+        title={banner?.title ?? t("leaders")}
         description={banner?.description ?? ""}
         breadcrumbs={[
-          { label: "О нас", href: "" },
-          { label: "Управление и история", href: "/management-history" },
+          { label: t("aboutUs"), href: "" },
+          { label: t("pageTitle"), href: "/management-history" },
           {
-            label: banner?.title ?? "Руководящий состав",
+            label: banner?.title ?? t("leaders"),
             href: "/management-history/management-team",
           },
         ]}
