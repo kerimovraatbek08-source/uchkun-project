@@ -23,8 +23,17 @@ export interface News {
 export interface NewsDetail {
   id: number;
   title: string;
+  title_ru?: string;
+  title_ky?: string;
+  title_en?: string;
   short_description: string;
+  short_description_ru?: string;
+  short_description_ky?: string;
+  short_description_en?: string;
   description: string;
+  description_ru?: string;
+  description_ky?: string;
+  description_en?: string;
   image: string | null;
   created_at: string;
 }
