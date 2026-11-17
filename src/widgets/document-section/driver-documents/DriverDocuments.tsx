@@ -35,7 +35,7 @@ const DriverDocuments = () => {
           {/* Изображение (на планшетах и мобилках сверху, на десктопе слева) */}
           <div className="w-full lg:col-span-5 min-w-0">
             <Image
-              src={MyImg}
+              src={document?.image ?? MyImg}
               alt="Водительское удостоверение и свидетельство о регистрации транспортного средства"
               priority
               className="

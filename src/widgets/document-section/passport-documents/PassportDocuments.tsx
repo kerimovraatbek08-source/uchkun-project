@@ -157,7 +157,7 @@ const PassportDocuments = () => {
           "
         >
           <Image
-            src={diplom}
+            src={document?.image ?? diplom}
             alt="Выпуск паспортов и ID-карт"
             fill
             priority
