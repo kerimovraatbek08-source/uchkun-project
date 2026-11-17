@@ -7,8 +7,10 @@ import { FuelMarking } from '@/widgets/marking-sections/FuelMarking/FuelMarking'
 import { PageHero } from '@/shared/ui/PageHero'
 import { useMarking } from './model/useMarking'
 import { BASE_URL } from '@/shared/constants/baseUrl'
+import { useTranslations } from 'next-intl'
 
 export default function MarkingPage() {
+  const t = useTranslations('Navigation');
   const { data } = useMarking();
 
   const bgImage = data?.hero.image
@@ -23,8 +25,8 @@ export default function MarkingPage() {
         description={data?.hero.subtitle}
         bgImage={bgImage}
         breadcrumbs={[
-          { label: `${data?.breadcrumbs[1]?.title}`, href: "" },
-          { label: `${data?.breadcrumbs[2]?.title}`, href: "/marking" },
+          { label: data?.breadcrumbs[1]?.title ?? t('activities'), href: "" },
+          { label: data?.breadcrumbs[2]?.title ?? t('sub_marking'), href: "/marking" },
         ]} />
       <LabelingCenter />
       <Crafting />

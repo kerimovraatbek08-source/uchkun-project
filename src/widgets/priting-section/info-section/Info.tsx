@@ -3,6 +3,7 @@
 
 import { usePrintingInfo } from "@/app/(pages)/priting/model/usePriting";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 import Securiti from "./img/gcp_security.svg";
 import Settings from "./img/Settings.svg";
@@ -11,6 +12,7 @@ import akar from "./img/akar-icons_book.svg";
 import BookOpenCheck from "./img/arcticons_emoji-books.png";
 
 export const Info = () => {
+  const t = useTranslations("Printing");
   const { data } = usePrintingInfo();
   const advantages = data?.advantages ?? [];
 
@@ -86,7 +88,7 @@ export const Info = () => {
           >
             <Image
               src={BookOpenCheck}
-              alt="Книги"
+              alt={t("bookAlt")}
               className="h-full w-full object-contain"
               loading="eager"
             />

@@ -6,17 +6,20 @@ import { fetchAbout, type AboutResponse } from "@/shared/api/fetchAbout";
 import { EnterpriseDocuments } from "./EnterpriseDocuments";
 import { EnterpriseDirections } from "./EnterpriseDirections";
 import { EnterprisePartnership } from "./EnterprisePartnership";
+import { useLocale, useTranslations } from "next-intl";
 
 export function EnterprisePage() {
-  const { data } = useQuery<AboutResponse>({ queryKey: ["about"], queryFn: fetchAbout });
+  const locale = useLocale();
+  const t = useTranslations("Enterprise");
+  const { data } = useQuery<AboutResponse>({ queryKey: ["about", locale], queryFn: fetchAbout });
   const hero = data?.hero;
 
   return (
     <main className="bg-[#f7f7f7]">
       <PageHero
-        title={hero?.title ?? "О предприятии"}
-        description={hero?.subtitle ?? "Надёжный партнёр в сфере промышленного производства и инновационных решений"}
-        breadcrumbs={[{ label: "О нас", href: "/enterprise" }, { label: hero?.title ?? "О предприятии", href: "/enterprise" }]}
+        title={hero?.title ?? t("heroTitle")}
+        description={hero?.subtitle ?? t("heroDescription")}
+        breadcrumbs={[{ label: t("aboutUs"), href: "/enterprise" }, { label: hero?.title ?? t("heroTitle"), href: "/enterprise" }]}
         bgImage={hero?.image ?? "/figma/ce9aa.png"}
       />
       <div className="mx-auto w-full max-w-[1440px] bg-[#f8f8f8] px-[10px] py-8 min-[640px]:px-12 min-[640px]:py-16 lg:px-16">

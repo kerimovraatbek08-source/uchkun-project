@@ -4,8 +4,10 @@ import { PageHero } from "@/shared/ui/PageHero";
 import { BoardOfDirectorsSection } from "@/widgets/management-history-sections";
 import { useBoardOfDirectors } from "./model/useBoardOfDirectors";
 import { BASE_URL } from "@/shared/constants/baseUrl";
+import { useTranslations } from "next-intl";
 
 export default function BoardOfDirectorsPage() {
+  const t = useTranslations("Management");
   const { data, isLoading } = useBoardOfDirectors();
 
   const bgImage = data?.hero_image
@@ -25,13 +27,13 @@ export default function BoardOfDirectorsPage() {
   return (
     <main className="w-full pb-24 bg-[#FAFAFA] overflow-hidden">
       <PageHero
-        title={data?.hero_title ?? "Совет директоров"}
+        title={data?.hero_title ?? t("directors")}
         description={data?.hero_description ?? ""}
         breadcrumbs={[
-          { label: "О нас", href: "" },
-          { label: "Управление и история", href: "/management-history" },
+          { label: t("aboutUs"), href: "" },
+          { label: t("pageTitle"), href: "/management-history" },
           {
-            label: data?.hero_title ?? "Совет директоров",
+            label: data?.hero_title ?? t("directors"),
             href: "/management-history/board-of-directors",
           },
         ]}
@@ -41,7 +43,7 @@ export default function BoardOfDirectorsPage() {
       <div className="container mt-[60px] sm:mt-[40px]">
         <BoardOfDirectorsSection
           isFull
-          title={data?.page_title}
+          title={data?.page_title ?? t("directors")}
           directors={data?.directors}
         />
       </div>

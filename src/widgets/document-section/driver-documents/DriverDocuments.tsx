@@ -5,6 +5,7 @@ import Star from "./img/Star.svg";
 import Vector from "./img/Vector.svg";
 import Settings from "./img/Settings.svg";
 import { useDocuments } from "@/app/(pages)/document/model/useDocuments";
+import { useTranslations } from "next-intl";
 
 
 const icons = [
@@ -23,6 +24,7 @@ const icons = [
 ];
 
 const DriverDocuments = () => {
+  const t = useTranslations("Documents");
   const { data } = useDocuments();
   const document = data?.find((item)=>item.id ===2)
   
@@ -36,7 +38,7 @@ const DriverDocuments = () => {
           <div className="w-full lg:col-span-5 min-w-0">
             <Image
               src={document?.image ?? MyImg}
-              alt="Водительское удостоверение и свидетельство о регистрации транспортного средства"
+              alt={document?.title ?? t("driverAlt")}
               priority
               className="
                 w-full h-auto object-cover rounded-xl

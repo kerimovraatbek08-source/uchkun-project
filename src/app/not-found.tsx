@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 export default function NotFound() {
+  const t = useTranslations("Errors");
   return (
     <div className="mt-[90px] relative w-full flex items-center justify-center bg-[#F4F6F9] overflow-hidden min-h-[calc(100vh-140px)] lg:min-h-[calc(100vh)]  ">
       <div
@@ -18,12 +22,11 @@ export default function NotFound() {
           </h1>
 
           <h2 className="text-[clamp(16px,3.5vw,44px)] font-bold text-white leading-tight mb-3 md:mb-6">
-            Страница не найдена
+            {t("notFoundTitle")}
           </h2>
 
           <p className="text-[clamp(12px,1.8vw,36px)] text-white/90 font-light leading-[1.3] md:leading-[1.5] max-w-[95%] lg:max-w-[85%]">
-            Как неудачный дубль в тираже — эта страница отправлена в макулатуру.
-            Но остальной наш сайт работает как часы!
+            {t("notFoundDescription")}
           </p>
 
           <Link
@@ -32,7 +35,7 @@ export default function NotFound() {
                        px-[clamp(16px,3vw,50px)] py-[clamp(10px,1.5vw,20px)]"
           >
             <span className="text-custom-blue2 font-medium text-[clamp(12px,1.5vw,18px)]">
-              На главную
+              {t("homeButton")}
             </span>
             <svg
               className="w-[clamp(20px,3vw,64px)] h-[clamp(20px,3vw,64px)] text-[#196BAD] transform group-hover:translate-x-1 transition-transform"
@@ -54,7 +57,7 @@ export default function NotFound() {
           <div className="relative w-full aspect-[4/3] max-w-[clamp(150px,40vw,700px)]">
             <Image
               src="/книха.png"
-              alt="Летающая книга"
+              alt={t("bookAlt")}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-contain"

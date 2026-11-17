@@ -6,10 +6,12 @@ import { AboutSection } from "@/widgets/home-sections/about/AboutSection";
 import { DirectionsSection } from "@/widgets/home-sections/directions/DirectionsSection";
 import { NewsSection } from "@/widgets/home-sections/news/NewsSection";
 import { fetchHome, type HomeResponse } from "@/shared/api/fetchHome";
+import { useLocale } from "next-intl";
 
 export function HomePageContent() {
+  const locale = useLocale();
   const { data } = useQuery<HomeResponse>({
-    queryKey: ["home"],
+    queryKey: ["home", locale],
     queryFn: fetchHome,
   });
 

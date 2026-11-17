@@ -6,6 +6,12 @@ import { useEffect, useState } from "react";
 import { heroFeatures } from "@/entities/home/model/data";
 import type { HomeBanner } from "@/shared/api/fetchHome";
 
+const heroFeatureKeys = [
+  ["reliability", "reliabilityText"],
+  ["experience", "experienceText"],
+  ["responsibility", "responsibilityText"],
+] as const;
+
 const heroImages = [
   "ce9aa.png",
   "f4f74.png",
@@ -18,6 +24,11 @@ type HeroProps = { banners?: HomeBanner[] };
 
 export function Hero({ banners }: HeroProps) {
   const t = useTranslations("Hero");
+  const fallbackFeatures = heroFeatures.map((feature, index) => ({
+    ...feature,
+    name: t(heroFeatureKeys[index][0]),
+    text: t(heroFeatureKeys[index][1]),
+  }));
   const [activeImage, setActiveImage] = useState(0);
   const activeBanners = banners?.filter((banner) => banner.is_active).sort((a, b) => a.order - b.order);
   const hasBanners = Boolean(activeBanners?.length);
@@ -46,26 +57,26 @@ export function Hero({ banners }: HeroProps) {
           aria-hidden="true"
         >
           <div className="absolute left-0 top-0 h-[108px] w-[76px] -rotate-[3deg] rounded-[12px] bg-[#083357] pt-[74px] text-center font-serif text-[12px] text-[#e0c775]">
-            ПАСПОРТ
+            {t("passport")}
           </div>
           <div className="absolute right-[-20px] top-[82px] flex h-[62px] w-[102px] rotate-[5deg] items-start gap-[4px] rounded-[10px] bg-white p-[6px] text-[#093054]">
             <b className="text-[20px]">ID</b>
             <span className="text-[7px] font-semibold leading-[1.1]">
-              УДОСТОВЕРЕНИЕ ЛИЧНОСТИ
+              {t("identityCard")}
             </span>
             <small className="absolute bottom-[8px] left-[5px] text-[6px] text-[#617a8c]">
-              КЫРГЫЗСКАЯ РЕСПУБЛИКА
+              {t("republic")}
             </small>
           </div>
         </div>
         <h1 className="relative z-[1] max-w-[835px] text-[48px] leading-[1.2] font-bold max-[1050px]:max-w-[529px] max-[1050px]:text-[36px] max-[600px]:max-w-[328px] max-[600px]:text-[20px]">
-          {activeBanner?.title ?? "Государственный траст основан на качественной печати."}
+          {activeBanner?.title ?? t("fallbackTitle")}
         </h1>
         <p className="relative z-[1] mt-[34px] max-w-[726px] text-[32px] leading-[1.2] max-[1050px]:mt-[20px] max-[1050px]:max-w-[450px] max-[1050px]:text-[24px] max-[600px]:hidden">
-          {activeBanner?.subtitle ?? "Надежное производство во благо Кыргызстана"}
+          {activeBanner?.subtitle ?? t("fallbackSubtitle")}
         </p>
         <p className="relative z-[1] mt-[18px] hidden max-w-[225px] text-[12px] leading-normal max-[600px]:block">
-          {activeBanner?.subtitle ?? "Защищённые документы, современная полиграфия и решения, которым доверяет государство."}
+          {activeBanner?.subtitle ?? t("fallbackMobileSubtitle")}
         </p>
         <Link
           href={activeBanner?.button_url ?? "/enterprise"}
@@ -74,7 +85,7 @@ export function Hero({ banners }: HeroProps) {
          {activeBanner?.button_text ?? t("button")}
         </Link>
         <div className="mt-[83px] flex w-full max-w-[956px] justify-between gap-[20px] rounded-[20px] border border-[#cb9a42] bg-[#0a2139] p-[25px] max-[1050px]:mt-[35px] max-[1050px]:p-[15px] max-[600px]:hidden">
-          {heroFeatures.map((item) => (
+          {fallbackFeatures.map((item) => (
             <div
               className="flex items-center gap-[12px] text-[16px] leading-[1.2] max-[1050px]:text-[12px]"
               key={item.name}
@@ -98,14 +109,14 @@ export function Hero({ banners }: HeroProps) {
         <div
           className="absolute bottom-[14px] left-1/2 flex h-[32px] w-[224px] -translate-x-1/2 items-center justify-between max-[600px]:hidden"
           role="tablist"
-          aria-label="Слайды hero"
+          aria-label={t("slidesLabel")}
         >
           {Array.from({ length: slidesCount }, (_, index) => (
             <button
               key={hasBanners ? `${activeBanners![index].title}-${index}` : heroImages[index]}
               type="button"
               role="tab"
-              aria-label={`Показать слайд ${index + 1}`}
+              aria-label={t("showSlide", { number: index + 1 })}
               aria-selected={currentSlide === index}
               onClick={() => setActiveImage(index)}
               className={`h-[32px] w-[32px] rounded-full transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${currentSlide === index ? "border-2 border-white bg-[#111827]" : "bg-[#d9d9d9]"}`}
