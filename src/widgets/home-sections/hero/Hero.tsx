@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { heroFeatures } from "@/entities/home/model/data";
+import type { HomeBanner } from "@/shared/api/fetchHome";
 
 const heroImages = [
   "ce9aa.png",
@@ -13,23 +14,30 @@ const heroImages = [
   "0983d.png",
 ] as const;
 
-export function Hero() {
+type HeroProps = { banners?: HomeBanner[] };
+
+export function Hero({ banners }: HeroProps) {
   const t = useTranslations("Hero");
   const [activeImage, setActiveImage] = useState(0);
+  const activeBanners = banners?.filter((banner) => banner.is_active).sort((a, b) => a.order - b.order);
+  const hasBanners = Boolean(activeBanners?.length);
+  const slidesCount = hasBanners ? activeBanners!.length : heroImages.length;
+  const currentSlide = activeImage % slidesCount;
+  const activeBanner = hasBanners ? activeBanners![currentSlide] : undefined;
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setActiveImage((current) => (current + 1) % heroImages.length);
+      setActiveImage((current) => (current + 1) % slidesCount);
     }, 5000);
 
     return () => window.clearInterval(interval);
-  }, []);
+  }, [slidesCount]);
 
   return (
     <section
       className="min-h-[874px] bg-cover bg-center text-white transition-[background-image] duration-700 max-[1050px]:min-h-[548px] max-[600px]:min-h-[302px]"
       style={{
-        backgroundImage: `linear-gradient(90deg, #011b37 0%, transparent 100%), url('/figma/${heroImages[activeImage]}')`,
+        backgroundImage: `linear-gradient(90deg, #011b37 0%, transparent 100%), url('${activeBanner?.image ?? `/figma/${heroImages[currentSlide]}`}')`,
       }}
     >
       <div className="relative mx-auto min-h-[874px] max-w-[1440px] px-[80px] pb-[44px] pt-[280px] max-[1050px]:min-h-[548px] max-[1050px]:px-[24px] max-[1050px]:pb-[30px] max-[1050px]:pt-[98px] max-[600px]:min-h-[302px] max-[600px]:px-[16px] max-[600px]:pt-[83px]">
@@ -51,20 +59,19 @@ export function Hero() {
           </div>
         </div>
         <h1 className="relative z-[1] max-w-[835px] text-[48px] leading-[1.2] font-bold max-[1050px]:max-w-[529px] max-[1050px]:text-[36px] max-[600px]:max-w-[328px] max-[600px]:text-[20px]">
-          Государственный траст основан на качественной печати.
+          {activeBanner?.title ?? "Государственный траст основан на качественной печати."}
         </h1>
         <p className="relative z-[1] mt-[34px] max-w-[726px] text-[32px] leading-[1.2] max-[1050px]:mt-[20px] max-[1050px]:max-w-[450px] max-[1050px]:text-[24px] max-[600px]:hidden">
-          Надежное производство во благо Кыргызстана
+          {activeBanner?.subtitle ?? "Надежное производство во благо Кыргызстана"}
         </p>
         <p className="relative z-[1] mt-[18px] hidden max-w-[225px] text-[12px] leading-normal max-[600px]:block">
-          Защищённые документы, современная полиграфия и решения, которым
-          доверяет государство.
+          {activeBanner?.subtitle ?? "Защищённые документы, современная полиграфия и решения, которым доверяет государство."}
         </p>
         <Link
-          href="/enterprise"
+          href={activeBanner?.button_url ?? "/enterprise"}
           className="mt-[86px] flex h-[46px] w-[236px] items-center justify-center rounded-[49px] bg-[#cb9a42] font-semibold max-[1050px]:mt-[35px] max-[600px]:hidden"
         >
-         {t("button")}
+         {activeBanner?.button_text ?? t("button")}
         </Link>
         <div className="mt-[83px] flex w-full max-w-[956px] justify-between gap-[20px] rounded-[20px] border border-[#cb9a42] bg-[#0a2139] p-[25px] max-[1050px]:mt-[35px] max-[1050px]:p-[15px] max-[600px]:hidden">
           {heroFeatures.map((item) => (
@@ -93,15 +100,15 @@ export function Hero() {
           role="tablist"
           aria-label="Слайды hero"
         >
-          {heroImages.map((image, index) => (
+          {Array.from({ length: slidesCount }, (_, index) => (
             <button
-              key={image}
+              key={hasBanners ? `${activeBanners![index].title}-${index}` : heroImages[index]}
               type="button"
               role="tab"
               aria-label={`Показать слайд ${index + 1}`}
-              aria-selected={activeImage === index}
+              aria-selected={currentSlide === index}
               onClick={() => setActiveImage(index)}
-              className={`h-[32px] w-[32px] rounded-full transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${activeImage === index ? "border-2 border-white bg-[#111827]" : "bg-[#d9d9d9]"}`}
+              className={`h-[32px] w-[32px] rounded-full transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${currentSlide === index ? "border-2 border-white bg-[#111827]" : "bg-[#d9d9d9]"}`}
             />
           ))}
         </div>
