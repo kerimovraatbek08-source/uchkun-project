@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { EnterprisePage } from "@/widgets/enterprise";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "О предприятии | Учкун",
-  description: "Информация о предприятии ОАО «Учкун».",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Metadata");
+  return {
+    title: t("enterpriseTitle"),
+    description: t("enterpriseDescription"),
+  };
+}
 
 export default function Page() {
   return <EnterprisePage />;

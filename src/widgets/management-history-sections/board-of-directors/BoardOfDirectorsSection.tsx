@@ -1,52 +1,57 @@
-import { FC } from "react";
-import { PersonCard } from "@/shared/ui/PersonCard";
+"use client";
 
-const boardOfDirectors = [
-  {
-    id: 1,
-    name: "Петрова Елена Викторовна",
-    role: "независимый директор",
-    image: "/Директор.png",
-  },
-  {
-    id: 2,
-    name: "Петрова Елена Викторовна",
-    role: "независимый директор",
-    image: "/Директор.png",
-  },
-  {
-    id: 3,
-    name: "Петрова Елена Викторовна",
-    role: "независимый директор",
-    image: "/Директор.png",
-  },
-  {
-    id: 4,
-    name: "Петрова Елена Викторовна",
-    role: "независимый директор",
-    image: "/Директор.png",
-  },
-];
+import { FC } from "react";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { PersonCard } from "@/shared/ui/PersonCard";
+import { BASE_URL } from "@/shared/constants/baseUrl";
+
+export interface PersonProps {
+  id: number;
+  full_name: string;
+  position: string;
+  image: string | null;
+}
 
 interface BoardOfDirectorsSectionProps {
   isFull?: boolean;
+  title?: string;
+  allMembersLabel?: string;
+  allMembersUrl?: string;
+  directors?: PersonProps[];
 }
+
+const getImageUrl = (img?: string | null) => {
+  if (!img) return "/Директор.png";
+  return img.startsWith("http")
+    ? img
+    : `${(BASE_URL || "").replace(/\/$/, "")}${img}`;
+};
 
 export const BoardOfDirectorsSection: FC<BoardOfDirectorsSectionProps> = ({
   isFull = false,
+  title,
+  allMembersLabel,
+  allMembersUrl = "/management-history/board-of-directors",
+  directors = [],
 }) => {
+  const t = useTranslations("Management");
+  const sectionTitle = title ?? t("directors");
+  const viewAllLabel = allMembersLabel ?? t("allMembers");
+  const visibleDirectors = isFull ? directors : directors.slice(0, 4);
+
   return (
     <section>
       <div className="flex justify-between items-start gap-4 mb-[30px] md:mb-[40px]">
         <div>
           <h2 className="text-[36px] sm:text-[48px] font-semibold text-custom-primary leading-[1.1] tracking-tight">
-            Совет <br className="inline md:hidden" /> директоров
+            {sectionTitle}
           </h2>
           <div className="w-[57px] h-[2px] bg-custom-secondary mt-[12px] md:mt-[16px]"></div>
         </div>
 
         {isFull ? (
-          <a
+          <Link
             href="/management-history"
             className="group flex items-center gap-[10px] sm:gap-[12px] text-[24px] sm:text-[28px] font-semibold text-custom-primary leading-none mt-[8px] hover:opacity-80 transition-opacity shrink-0"
           >
@@ -63,17 +68,14 @@ export const BoardOfDirectorsSection: FC<BoardOfDirectorsSectionProps> = ({
                 d="M7 16l-4-4m0 0l4-4m-4 4h18"
               />
             </svg>
-            <span>Назад</span>
-          </a>
+            <span>{t("back")}</span>
+          </Link>
         ) : (
-          <a
-            href="/management-history/board-of-directors"
+          <Link
+            href={allMembersUrl || "/management-history/board-of-directors"}
             className="group flex items-center gap-[10px] text-[24px] sm:text-[28px] font-semibold text-custom-primary leading-none mt-[8px] hover:opacity-80 transition-opacity shrink-0"
           >
-            <span>
-              Весь <br className="inline sm:hidden" />
-              состав
-            </span>
+            <span>{viewAllLabel}</span>
             <svg
               className="w-[25px] h-[25px] sm:w-[33px] sm:h-[33px] transform group-hover:translate-x-1 transition-transform"
               fill="none"
@@ -87,12 +89,12 @@ export const BoardOfDirectorsSection: FC<BoardOfDirectorsSectionProps> = ({
                 d="M17 8l4 4m0 0l-4 4m4-4H3"
               />
             </svg>
-          </a>
+          </Link>
         )}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[24px]">
-        {boardOfDirectors.map((person, index) => (
+        {visibleDirectors.map((person, index) => (
           <div
             key={person.id}
             className={
@@ -102,9 +104,9 @@ export const BoardOfDirectorsSection: FC<BoardOfDirectorsSectionProps> = ({
             }
           >
             <PersonCard
-              name={person.name}
-              role={person.role}
-              imageUrl={person.image}
+              name={person.full_name}
+              role={person.position}
+              imageUrl={getImageUrl(person.image)}
             />
           </div>
         ))}

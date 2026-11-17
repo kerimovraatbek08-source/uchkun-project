@@ -1,62 +1,41 @@
+"use client";
+
 import { FC } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { BASE_URL } from "@/shared/constants/baseUrl";
 
-const historyEvents = [
-  {
-    year: "1950",
-    title: "Основание предприятия",
-    desc: (
-      <>
-        Было основано предприятие, заложившее основу
-        <br className="hidden lg:block" /> для дальнейшего развития отрасли
-      </>
-    ),
-    img: "/Фон.png",
-  },
-  {
-    year: "1978",
-    title: "Запуск нового производства",
-    desc: (
-      <>
-        Введена в эксплуатацию первая очередь
-        <br className="hidden lg:block" /> нового производственного комплекса
-      </>
-    ),
-    img: "/Фон.png",
-  },
-  {
-    year: "2005",
-    title: "Модернизация предприятия",
-    desc: (
-      <>
-        Проведена масштабная модернизация,
-        <br className="hidden lg:block" /> что позволило увеличить объемы
-        производства
-      </>
-    ),
-    img: "/Фон.png",
-  },
-  {
-    year: "2025",
-    title: "Новый этап развития",
-    desc: (
-      <>
-        Запуск инновационных линий и выход на новые
-        <br className="hidden lg:block" /> рынки сбыта. Укрепление позиций на
-        меж
-        <br className="hidden lg:block" /> уровне
-      </>
-    ),
-    img: "/Фон.png",
-  },
-];
+export interface HistoryEventProps {
+  id?: number;
+  year: number | string;
+  title: string;
+  description: string;
+  image: string | null;
+  order?: number;
+}
 
-export const HistoryEventsSection: FC = () => {
+interface HistoryEventsSectionProps {
+  title?: string;
+  events?: HistoryEventProps[];
+}
+
+const getImageUrl = (img?: string | null) => {
+  if (!img) return "/Фон.png";
+  return img.startsWith("http")
+    ? img
+    : `${(BASE_URL || "").replace(/\/$/, "")}${img}`;
+};
+
+export const HistoryEventsSection: FC<HistoryEventsSectionProps> = ({
+  title,
+  events = [],
+}) => {
+  const t = useTranslations("Management");
   return (
     <section>
       <div className="mb-[40px] lg:mb-[60px]">
         <h2 className="text-[32px] sm:text-[48px] font-semibold text-custom-primary leading-none tracking-tight">
-          История
+          {title ?? t("history")}
         </h2>
         <div className="w-[57px] h-[2px] bg-custom-secondary mt-[12px]"></div>
       </div>
@@ -64,9 +43,9 @@ export const HistoryEventsSection: FC = () => {
       <div className="relative flex flex-col w-full">
         <div className="absolute left-[6.5px] top-0 bottom-0 w-[3px] bg-custom-secondary z-0" />
 
-        {historyEvents.map((item, index) => (
+        {events.map((item, index) => (
           <div
-            key={item.year}
+            key={item.id ?? item.year}
             className="flex w-full relative pb-[32px] lg:pb-[40px]"
           >
             <div className="w-[16px] shrink-0 mr-0 lg:mr-[88px] pt-[6px] sm:pt-[8px]">
@@ -85,13 +64,13 @@ export const HistoryEventsSection: FC = () => {
                   </h3>
 
                   <p className="text-[14px] sm:text-[16px] lg:text-[20px] xl:text-[24px] font-medium text-custom-blue2 leading-[1.3]">
-                    {item.desc}
+                    {item.description}
                   </p>
                 </div>
 
                 <div className="hidden md:block w-[180px] lg:w-[260px] xl:w-[372px] h-[120px] lg:h-[160px] xl:h-[146px] shrink-0 rounded-[12px] xl:rounded-[15px] overflow-hidden relative ml-auto">
                   <Image
-                    src={item.img}
+                    src={getImageUrl(item.image)}
                     alt={item.title}
                     fill
                     className={`object-cover ${index < 2 ? "grayscale" : ""}`}
@@ -99,7 +78,7 @@ export const HistoryEventsSection: FC = () => {
                 </div>
               </div>
 
-              {index !== historyEvents.length - 1 && (
+              {index !== events.length - 1 && (
                 <div className="w-full h-[1px] bg-custom-secondary mt-[24px] lg:mt-[30px]" />
               )}
             </div>

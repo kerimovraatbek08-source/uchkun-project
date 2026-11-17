@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 const languages = [
   { code: 'ru', label: 'Ru', name: 'Русский' },
@@ -18,11 +18,17 @@ const solidPages = [
   '/vacancies',
   '/management-history',
   '/document',
-  '/enterprise'
+  '/enterprise',
+  '/priting',
+  '/management-history/board-of-directors',
+  '/management-history/management-team',
+  '/security-printing'
 ];
 
 export const Header = () => {
   const t = useTranslations('Navigation');
+  const common = useTranslations('Common');
+  const selectedLanguage = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   const isSolid = solidPages.includes(pathname);
@@ -30,12 +36,6 @@ export const Header = () => {
   const isTransparent = isSolid;
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
-  
-  const [selectedLanguage, setSelectedLanguage] = useState(() => {
-    if (typeof document === 'undefined') return 'ru';
-    const match = document.cookie.match(/(^|;)\s*locale\s*=\s*([^;]+)/);
-    return match ? match[2] : 'ru';
-  });
   
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -49,9 +49,8 @@ export const Header = () => {
 
   const handleLanguageChange = (code: string) => {
     document.cookie = `locale=${code}; path=/; max-age=31536000; SameSite=Lax`;
-    setSelectedLanguage(code);
     setLanguageOpen(false);
-        router.refresh();
+    window.location.reload();
   };
 
   useEffect(() => {
@@ -131,15 +130,15 @@ export const Header = () => {
               {expanded === item.label && (
                 <div
                   role="group"
-                  aria-label={`Подразделы: ${item.label}`}
+                  aria-label={common('submenuFor', { label: item.label })}
                   className="relative z-10 w-[220px] max-w-[calc(100vw-32px)] shrink-0 overflow-visible py-[8px] pl-[10px] text-left text-[14px] leading-[1.45] text-white animate-[submenu-in_220ms_ease-out] min-[601px]:w-[240px]"
                 >
                   {(item.label === t('activities')
                     ? [
                         { name: t('sub_docs'), href: '/document' },
-                        { name: t('sub_secure_print'), href: '/#directions' },
+                        { name: t('sub_secure_print'), href: '/security-printing' },
                         { name: t('sub_marking'), href: '/marking' },
-                        { name: t('sub_book_print'), href: '/#directions' },
+                        { name: t('sub_book_print'), href: '/priting' },
                       ]
                     : [
                         { name: t('sub_management'), href: '/management-history' },
@@ -167,11 +166,11 @@ export const Header = () => {
   return (
     <header className={`absolute inset-x-0 top-0 z-[100] isolate w-full overflow-visible font-sans ${isTransparent ? 'text-[#f6f6f6]' : 'rounded-b-[10px] bg-[#fffffe] text-[#010016]'}`}>
       <div className="container mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between min-[601px]:h-[84px] min-[1100px]:relative">
-        <Link href="/" aria-label="Учкун — главная" className="shrink-0">
+        <Link href="/" aria-label={common('homeLabel')} className="shrink-0">
           <img src="/figma/4f8d6.svg" alt="Учкун" width={136} height={32} className="h-[32px] w-[136px]" />
         </Link>
 
-        <nav aria-label="Основная навигация" className="relative z-[110] hidden min-w-0 shrink-0 items-center gap-[20px] overflow-visible whitespace-nowrap text-[16px] font-semibold leading-[1.4] min-[1100px]:absolute min-[1100px]:left-1/2 min-[1100px]:flex min-[1100px]:-translate-x-1/2">
+        <nav aria-label={common('mainNavigation')} className="relative z-[110] hidden min-w-0 shrink-0 items-center gap-[20px] overflow-visible whitespace-nowrap text-[16px] font-semibold leading-[1.4] min-[1100px]:absolute min-[1100px]:left-1/2 min-[1100px]:flex min-[1100px]:-translate-x-1/2">
           {items.map(item => (
             <div key={item.label} className="relative shrink-0">
               {item.dropdown ? (
@@ -184,9 +183,9 @@ export const Header = () => {
                       {item.label === t('activities') ? (
                         <>
                           <Link href="/document" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_docs')}</Link>
-                          <Link href="/#directions" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">{t('sub_secure_print')}</Link>
+                          <Link href="/security-printing" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">{t('sub_secure_print')}</Link>
                           <Link href="/marking" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_marking')}</Link>
-                          <Link href="/#directions" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_book_print')}</Link>
+                          <Link href="/priting" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_book_print')}</Link>
                         </>
                       ) : (
                         <>
@@ -205,11 +204,11 @@ export const Header = () => {
         </nav>
 
         <div className="ml-auto hidden h-[46px] shrink-0 items-center gap-[20px] min-[601px]:flex">
-          <Link href="/search" aria-label="Перейти на страницу поиска" className="flex h-[46px] w-[24px] items-center justify-center focus-visible:outline-2 focus-visible:outline-[#cb9a42]">
+          <Link href="/search" aria-label={common('goToSearch')} className="flex h-[46px] w-[24px] items-center justify-center focus-visible:outline-2 focus-visible:outline-[#cb9a42]">
             <img src={`/figma/${isTransparent ? '3f532.svg' : 'a115d.svg'}`} width={24} height={24} alt="" />
           </Link>
           <div className="relative">
-            <button type="button" aria-label="Выбрать язык" aria-expanded={languageOpen} onClick={() => setLanguageOpen(value => !value)} className="flex h-[46px] items-center gap-[4px] text-[18px] font-semibold focus-visible:outline-2 focus-visible:outline-[#cb9a42]">
+            <button type="button" aria-label={common('chooseLanguage')} aria-expanded={languageOpen} onClick={() => setLanguageOpen(value => !value)} className="flex h-[46px] items-center gap-[4px] text-[18px] font-semibold focus-visible:outline-2 focus-visible:outline-[#cb9a42]">
               {languages.find(item => item.code === selectedLanguage)?.label}
               <img src={`/figma/${arrow}`} width={14} height={8} alt="" />
             </button>
@@ -227,7 +226,7 @@ export const Header = () => {
 
         <button
           type="button"
-          aria-label="Открыть мобильное меню"
+          aria-label={common('openMobileMenu')}
           aria-expanded={menuOpen}
           aria-controls="uchkun-mobile-menu"
           tabIndex={menuOpen ? -1 : 0}
@@ -242,7 +241,7 @@ export const Header = () => {
         </button>
         <button
           type="button"
-          aria-label="Открыть планшетное меню"
+          aria-label={common('openTabletMenu')}
           aria-expanded={menuOpen}
           aria-controls="uchkun-tablet-menu"
           tabIndex={menuOpen ? -1 : 0}
@@ -260,7 +259,7 @@ export const Header = () => {
       {menuOpen && (
         <button
           type="button"
-          aria-label="Закрыть меню при нажатии вне панели"
+          aria-label={common('closeMenuOutside')}
           onClick={() => { setMenuOpen(false); setExpanded(null); }}
           className="fixed inset-0 z-[60] cursor-default bg-transparent min-[1100px]:hidden"
         />
@@ -268,13 +267,13 @@ export const Header = () => {
 
       <nav
         id="uchkun-mobile-menu"
-        aria-label="Мобильная навигация"
+        aria-label={common('mobileNavigation')}
         aria-hidden={!menuOpen}
         className={`absolute inset-x-0 top-0 z-[70] flex w-full min-h-[310px] max-h-[100dvh] flex-col items-center overflow-x-hidden overflow-y-auto overscroll-contain bg-[#111827] pb-[23px] pt-[39px] text-[16px] font-normal leading-[1.4] text-white shadow-lg transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none min-[601px]:hidden ${menuOpen ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none -translate-y-3 opacity-0"}`}
       >
         <button
           type="button"
-          aria-label="Закрыть мобильное меню"
+          aria-label={common('closeMobileMenu')}
           onClick={() => { setMenuOpen(false); setExpanded(null); }}
           className="absolute right-[10px] top-[21px] flex h-[35px] w-[35px] items-center justify-center focus-visible:outline-2 focus-visible:outline-white"
         >
@@ -301,13 +300,13 @@ export const Header = () => {
 
       <nav
         id="uchkun-tablet-menu"
-        aria-label="Планшетная навигация"
+        aria-label={common('tabletNavigation')}
         aria-hidden={!menuOpen}
         className={`absolute right-[24px] top-[84px] z-[70] hidden w-[360px] min-h-[310px] max-h-[calc(100dvh-84px)] flex-col overflow-x-hidden overflow-y-auto overscroll-contain bg-[#111827] pb-[29px] pt-[29px] text-[20px] font-normal leading-[1.4] text-white shadow-lg transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none min-[601px]:flex min-[1100px]:hidden ${menuOpen ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none -translate-y-3 opacity-0"}`}
       >
         <button
           type="button"
-          aria-label="Закрыть планшетное меню"
+          aria-label={common('closeTabletMenu')}
           onClick={() => { setMenuOpen(false); setExpanded(null); }}
           className="absolute right-[10px] top-[21px] flex h-[35px] w-[35px] items-center justify-center focus-visible:outline-2 focus-visible:outline-white"
         >
