@@ -3,7 +3,7 @@ import { NewsDetail } from "./NewsDetail/NewsDetail";
 
 export default function DetailNewsPage() {
   return (
-    <div>
+    <div >
       <NewsDetail />
     </div>
   );

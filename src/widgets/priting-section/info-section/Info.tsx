@@ -1,4 +1,9 @@
+
+"use client";
+
+import { usePrintingInfo } from "@/app/(pages)/priting/model/usePriting";
 import Image from "next/image";
+
 import Securiti from "./img/gcp_security.svg";
 import Settings from "./img/Settings.svg";
 import people from "./img/bi_people-fill.svg";
@@ -6,6 +11,11 @@ import akar from "./img/akar-icons_book.svg";
 import BookOpenCheck from "./img/arcticons_emoji-books.png";
 
 export const Info = () => {
+  const { data } = usePrintingInfo();
+  const advantages = data?.advantages ?? [];
+
+  const icons = [Securiti, Settings, people, akar];
+
   return (
     <section className="container">
       <div
@@ -15,81 +25,25 @@ export const Info = () => {
         min-[1024px]:grid-cols-3 min-[1024px]:gap-x-8 min-[1024px]:gap-y-[80px]
       "
       >
-        {/* Первый блок */}
-        <article className="w-full min-w-0">
-          <div className="flex h-20 w-20 items-center justify-center rounded-[10px] bg-custom-primary">
-            <Image
-              src={Securiti}
-              alt="Security"
-              className="h-9 w-9 object-contain"
-            />
-          </div>
+        {advantages.map((advantage, index) => (
+          <article key={advantage.id} className="w-full min-w-0">
+            <div className="flex h-20 w-20 items-center justify-center rounded-[10px] bg-custom-primary">
+              <Image
+                src={icons[index] ?? Securiti}
+                alt={advantage.icon}
+                className="h-9 w-9 object-contain"
+              />
+            </div>
 
-          <h2 className="mb-5 mt-[30px] text-2xl font-semibold leading-[29px] text-[#00249C]">
-            Уполномоченное учреждение
-          </h2>
+            <h2 className="mb-5 mt-[30px] text-2xl font-semibold leading-[29px] text-[#00249C]">
+              {advantage.title}
+            </h2>
 
-          <p className="w-full max-w-[345px] text-xl leading-6 text-black">
-            В 2022 году «Учкун» стало единственным уполномоченным учреждением по
-            изданию учебников для школ Кыргызстана.
-          </p>
-        </article>
-
-        {/* Второй блок */}
-        <article className="w-full min-w-0">
-          <div className="flex h-20 w-20 items-center justify-center rounded-[10px] bg-custom-primary">
-            <Image
-              src={Settings}
-              alt="Settings"
-              className="h-9 w-9 object-contain"
-            />
-          </div>
-
-          <h2 className="mb-5 mt-[30px] text-2xl font-semibold leading-[29px] text-[#00249C]">
-            Техническое обновление
-          </h2>
-
-          <p className="w-full max-w-[348px] text-xl leading-6 text-black">
-            В 2023 году предприятие обновило оборудование благодаря
-            государственной поддержке и закупкам из Германии.
-          </p>
-        </article>
-
-        {/* Третий блок */}
-        <article className="w-full min-w-0">
-          <div className="flex h-20 w-20 items-center justify-center rounded-[10px] bg-custom-primary">
-            <Image
-              src={people}
-              alt="People"
-              className="h-9 w-9 object-contain"
-            />
-          </div>
-
-          <h2 className="mb-5 mt-[30px] text-2xl font-semibold leading-[29px] text-[#00249C]">
-            Профессионализм специалистов
-          </h2>
-
-          <p className="w-full max-w-[355px] text-xl leading-6 text-black">
-            Профессиональные специалисты «Учкуна» обеспечивают качество печати и
-            вносят вклад в развитие образования.
-          </p>
-        </article>
-
-        {/* Четвёртый блок */}
-        <article className="w-full min-w-0">
-          <div className="flex h-20 w-20 items-center justify-center rounded-[10px] bg-custom-primary">
-            <Image src={akar} alt="Book" className="h-9 w-9 object-contain" />
-          </div>
-
-          <h2 className="mb-5 mt-[30px] text-2xl font-semibold leading-[29px] text-[#00249C]">
-            Уполномоченное учреждение
-          </h2>
-
-          <p className="w-full max-w-[345px] text-xl leading-6 text-black">
-            В 2022 году «Учкун» стало единственным уполномоченным учреждением по
-            изданию учебников для школ Кыргызстана.
-          </p>
-        </article>
+            <p className="w-full max-w-[355px] text-xl leading-6 text-black">
+              {advantage.description}
+            </p>
+          </article>
+        ))}
 
         {/* Блок с цитатой */}
         <div
@@ -107,9 +61,9 @@ export const Info = () => {
         >
           <div
             className="
-    h-[2px] w-[142px] shrink-0 bg-[#00249C]
-    min-[640px]:h-[142px] min-[640px]:w-[2px]
-  "
+            h-[2px] w-[142px] shrink-0 bg-[#00249C]
+            min-[640px]:h-[142px] min-[640px]:w-[2px]
+          "
           />
 
           <p
@@ -120,7 +74,7 @@ export const Info = () => {
             min-[1440px]:text-2xl
           "
           >
-            Печать — это не просто процесс, это вклад в будущее страны.
+            {data?.quote}
           </p>
 
           <div
