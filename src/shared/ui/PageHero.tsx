@@ -1,5 +1,8 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 interface BreadcrumbItem {
   label: string;
@@ -19,16 +22,24 @@ export const PageHero = ({
   bgImage,
   breadcrumbs,
 }: PageHeroProps) => {
-  return (
-    <div
-      className="relative flex min-h-[552px] w-full flex-col bg-cover bg-center sm:min-h-[587px] lg:min-h-[554px]"
-      style={{ backgroundImage: `url(${bgImage})` }}
-    >
-      <div className="pointer-events-none absolute inset-0 bg-black/30" />
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const currentBg = failedSrc === bgImage || !bgImage ? "/Фон.png" : bgImage;
 
-      <div
-        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#012750]/95 via-[#012750]/60 to-transparent lg:from-[#012750]/90 lg:via-[#012750]/40 lg:to-transparent"
+  return (
+    <div className="relative flex min-h-[552px] w-full flex-col overflow-hidden sm:min-h-[587px] lg:min-h-[554px]">
+      <Image
+        src={currentBg}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        onError={() => setFailedSrc(bgImage)}
+        className="z-0 object-cover object-center"
       />
+
+      <div className="pointer-events-none absolute inset-0 z-0 bg-black/30" />
+
+      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#012750]/95 via-[#012750]/60 to-transparent lg:from-[#012750]/90 lg:via-[#012750]/40 lg:to-transparent" />
 
       <div className="container relative z-10 pt-[100px] lg:pt-[120px]">
         <div>
