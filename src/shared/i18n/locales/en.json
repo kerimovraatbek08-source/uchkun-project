@@ -17,5 +17,13 @@
   },
   "Marking":{
     "button":"Write to us"
+  },
+  "News":{
+    "title":"News"
+  },
+  "NewsDetail": {
+    "loading": "Loading news…",
+    "notFound": "News article not found.",
+    "related": "More news"
   }
 }

@@ -1,3 +1,6 @@
+
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -6,13 +9,19 @@ import CardImageMobile from "../../img/news-card.png";
 
 interface NewsCardProps {
   id: number;
+  title: string;
+  short_description: string;
 }
 
-export default function NewsCard({ id }: NewsCardProps) {
+export default function NewsCard({
+  id,
+  title,
+  short_description,
+}: NewsCardProps) {
   return (
     <Link
       href={`/news/${id}`}
-      aria-label="ОАО «Учкун» подготовило на 10 тысяч больше государственных документов выпускников"
+      aria-label={title}
       className="
         relative isolate block h-[280px] w-full min-w-0
         overflow-hidden rounded-[6px] bg-white
@@ -20,14 +29,7 @@ export default function NewsCard({ id }: NewsCardProps) {
         lg:h-[250px]
       "
     >
-      {/* Изображение */}
-      <div
-        className="
-          absolute inset-x-0 top-0 h-[150px]
-          sm:h-[218px]
-          lg:h-[162px]
-        "
-      >
+      <div className="absolute inset-x-0 top-0 h-[150px] sm:h-[218px] lg:h-[162px]">
         <Image
           src={CardImage}
           alt="Новости ОАО «Учкун»"
@@ -57,16 +59,12 @@ export default function NewsCard({ id }: NewsCardProps) {
         className="
           absolute left-[6px] right-[6px] top-[155px] z-10
           line-clamp-6 text-[14px] font-medium leading-[1.2] text-white
-
           sm:left-[10px] sm:right-[10px] sm:top-[222px]
           sm:line-clamp-3 sm:text-[16px] sm:font-bold
-
-          lg:top-[172px] lg:line-clamp-2
-          lg:text-[12px]
+          lg:top-[172px] lg:line-clamp-2 lg:text-[12px]
         "
       >
-        ОАО «Учкун» подготовило на 10 тысяч больше государственных документов
-        выпускников, чем в прошлом году
+        {title}
       </h2>
 
       <p
@@ -74,14 +72,11 @@ export default function NewsCard({ id }: NewsCardProps) {
           absolute left-[10px] right-[10px] top-[290px] z-10
           hidden line-clamp-4 text-[16px] font-normal
           leading-[1.4] text-white/70
-
           sm:block
-
           lg:top-[208px] lg:line-clamp-2 lg:text-[10px]
         "
       >
-        В 2026 году ОАО «Учкун» по договору с Министерством образования
-        обеспечило выпускников государственными документами.
+        {short_description}
       </p>
     </Link>
   );

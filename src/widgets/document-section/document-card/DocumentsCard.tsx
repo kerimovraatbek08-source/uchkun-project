@@ -1,34 +1,17 @@
+"use client"
 import Image from "next/image";
 
 import Security from "./img/gcp_security.svg";
 import Settings from "./img/arcticons_settings.svg";
 import Star from "./img/Star.svg";
+import { useDocuments } from "@/app/(pages)/document/model/useDocuments";
 
-const cards = [
-  {
-    title: "Информационная безопасность и национальная независимость",
-    description: "Защитные элементы и степени защиты.",
-    image: Security,
-    alt: "Информационная безопасность",
-    dark: true,
-  },
-  {
-    title: "Технологические особенности и качество",
-    description: "Современные технологии и строгие стандарты производства",
-    image: Settings,
-    alt: "Технологические особенности",
-    dark: false,
-  },
-  {
-    title: "Стратегические качества",
-    description: "Вклад в стабильность и развитие государства",
-    image: Star,
-    alt: "Стратегические качества",
-    dark: true,
-  },
-];
+const icons = [Security, Settings, Star];
 
 export const DocumentsCard = () => {
+  const { data } = useDocuments();
+  const document = data?.find((item) => item.id === 3);
+
   return (
     <section className="w-full min-w-0 border-y border-custom-primary bg-white">
       <div className="container">
@@ -71,7 +54,7 @@ export const DocumentsCard = () => {
                 min-[1024px]:text-[clamp(20px,2vw,28px)]
               "
             >
-              Документы государственного значения
+              {document?.title}
             </h2>
 
             <p
@@ -87,9 +70,7 @@ export const DocumentsCard = () => {
                 min-[1024px]:leading-[1.55]
               "
             >
-              Мы создаем документы, которые обеспечивают информационную
-              безопасность, укрепляют национальную независимость и поддерживают
-              развитие государства.
+              {document?.description}
             </p>
           </div>
 
@@ -106,92 +87,96 @@ export const DocumentsCard = () => {
               min-[1024px]:gap-[2.5%]
             "
           >
-            {cards.map((card) => (
-              <article
-                key={card.title}
-                className={`
-                  relative box-border
-                  aspect-[320/294] w-full min-w-0
-                  overflow-hidden rounded-[15px]
-                  bg-gradient-to-b
-                  ${
-                    card.dark
-                      ? "from-white/30 to-custom-primary/30 bg-custom-primary"
-                      : "from-white/50 to-custom-primary/50 bg-white"
-                  }
+            {document?.features
+              ?.slice()
+              .sort((a, b) => a.order - b.order)
+              .map((feature, index) => {
+                const dark = index % 2 === 0;
 
-                  min-[500px]:aspect-[131/121]
-                  min-[500px]:rounded-[8px]
+                return (
+                  <article
+                    key={feature.id}
+                    className={`
+                      relative box-border
+                      aspect-[320/294] w-full min-w-0
+                      overflow-hidden rounded-[15px]
+                      ${
+                        dark
+                          ? "bg-custom-primary"
+                          : "bg-[#00249C]/[0.50] border border-[#00249C]/20 shadow-sm"
+                      }
 
-                  min-[1024px]:aspect-[250/230]
-                  min-[1024px]:rounded-[15px]
-                `}
-              >
-                <Image
-                  src={card.image}
-                  alt={card.alt}
-                  width={44}
-                  height={44}
-                  className="
-                    absolute left-[8%] top-[10.5%]
-                    h-[15%] w-[15%] object-contain
+                      min-[500px]:aspect-[131/121]
+                      min-[500px]:rounded-[8px]
 
-                    min-[500px]:left-[7.5%]
-                    min-[500px]:top-[13%]
-                    min-[500px]:h-[15%]
-                    min-[500px]:w-[15%]
-
-                    min-[1024px]:left-[8.8%]
-                    min-[1024px]:top-[14%]
-                    min-[1024px]:h-[15.2%]
-                    min-[1024px]:w-[15.2%]
-                  "
-                />
-
-                <div
-                  className={`
-                    absolute left-[8%] right-[8%] top-[39%]
-                    ${card.dark ? "text-white" : "text-custom-primary"}
-
-                    min-[500px]:left-[7.5%]
-                    min-[500px]:right-[7.5%]
-                    min-[500px]:top-[39%]
-                  `}
-                >
-                  <h3
-                    className="
-                      mb-[3%] text-[clamp(13px,4.5vw,18px)]
-                      font-medium leading-[1.22]
-
-                      min-[500px]:mb-0
-                      min-[500px]:text-[clamp(8px,1vw,10px)]
-                      min-[500px]:leading-[1.2]
-
-                      min-[1024px]:mb-[3%]
-                      min-[1024px]:text-[clamp(11px,1.1vw,14px)]
-                      min-[1024px]:leading-[1.22]
-                    "
+                      min-[1024px]:aspect-[250/230]
+                      min-[1024px]:rounded-[15px]
+                    `}
                   >
-                    {card.title}
-                  </h3>
+                    <Image
+                      src={icons[index % icons.length]}
+                      alt={feature.title}
+                      width={44}
+                      height={44}
+                      className="
+                        absolute left-[8%] top-[10.5%]
+                        h-[15%] w-[15%] object-contain
 
-                  <p
-                    className="
-                      text-[clamp(12px,4vw,16px)]
-                      font-normal leading-[1.25]
+                        min-[500px]:left-[7.5%]
+                        min-[500px]:top-[13%]
 
-                      min-[500px]:hidden
+                        min-[1024px]:left-[8.8%]
+                        min-[1024px]:top-[14%]
+                        min-[1024px]:h-[15.2%]
+                        min-[1024px]:w-[15.2%]
+                      "
+                    />
 
-                      min-[1024px]:block
-                      min-[1024px]:text-[clamp(10px,1.1vw,14px)]
-                      min-[1024px]:leading-[1.22]
-                    "
-                  >
-                    {card.description}
-                  </p>
-                </div>
-              </article>
-            ))}
+                    <div
+                      className={`
+                        absolute left-[8%] right-[8%] top-[39%]
+                        ${dark ? "text-white" : "text-custom-primary"}
+
+                        min-[500px]:left-[7.5%]
+                        min-[500px]:right-[7.5%]
+                        min-[500px]:top-[39%]
+                      `}
+                    >
+                      <h3
+                        className="
+                          mb-[3%] text-[clamp(13px,4.5vw,18px)]
+                          font-medium leading-[1.22]
+
+                          min-[500px]:mb-0
+                          min-[500px]:text-[clamp(8px,1vw,10px)]
+                          min-[500px]:leading-[1.2]
+
+                          min-[1024px]:mb-[3%]
+                          min-[1024px]:text-[clamp(11px,1.1vw,14px)]
+                          min-[1024px]:leading-[1.22]
+                        "
+                      >
+                        {feature.title}
+                      </h3>
+
+                      <p
+                        className={`
+                          text-[clamp(12px,4vw,16px)]
+                          font-normal leading-[1.25]
+
+                          min-[500px]:hidden
+
+                          min-[1024px]:block
+                          min-[1024px]:text-[clamp(10px,1.1vw,14px)]
+                          min-[1024px]:leading-[1.22]
+                        `}
+                      >
+                        {feature.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
           </div>
         </div>
       </div>

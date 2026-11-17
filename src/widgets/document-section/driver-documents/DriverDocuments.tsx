@@ -1,33 +1,31 @@
+"use client"
 import Image from "next/image";
 import MyImg from "./img/Rectangle 44.png";
 import Star from "./img/Star.svg";
 import Vector from "./img/Vector.svg";
 import Settings from "./img/Settings.svg";
+import { useDocuments } from "@/app/(pages)/document/model/useDocuments";
 
-const items = [
-  {
-    title: "Краткое введение",
-    description: "Общая информация о документах.",
-    icon: Vector,
-  },
-  {
-    title: "Свидетельство о регистрации транспортного средства",
-    description: "Что это и как оформляется",
-    icon: Settings,
-  },
-  {
-    title: "Элементы защиты",
-    description: "Защитные элементы и степени защиты.",
-    icon: Settings,
-  },
-  {
-    title: "Основные преимущества",
-    description: "Удобство, безопасность, надежность.",
-    icon: Star,
-  },
+
+const icons = [
+  
+    
+     Vector,
+  
+    
+     Settings,
+ 
+  
+     Settings,
+  
+ Star,
+  
 ];
 
 const DriverDocuments = () => {
+  const { data } = useDocuments();
+  const document = data?.find((item)=>item.id ===2)
+  
   return (
     <main className="w-full py-[5%]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,7 +35,7 @@ const DriverDocuments = () => {
           {/* Изображение (на планшетах и мобилках сверху, на десктопе слева) */}
           <div className="w-full lg:col-span-5 min-w-0">
             <Image
-              src={MyImg}
+              src={document?.image ?? MyImg}
               alt="Водительское удостоверение и свидетельство о регистрации транспортного средства"
               priority
               className="
@@ -57,8 +55,7 @@ const DriverDocuments = () => {
                 text-custom-primary
               "
             >
-              Водительское удостоверение и свидетельство о регистрации
-              транспортного средства
+            {document?.title}
             </h2>
 
             <p
@@ -67,8 +64,7 @@ const DriverDocuments = () => {
                 leading-relaxed text-black
               "
             >
-              Документы, которые подтверждают право на управление транспортным
-              средством и его регистрацию в государственном реестре.
+           {document?.description}
             </p>
 
             {/* Карточки: на планшетах и выше четко в 2 колонки (два ряда) */}
@@ -78,9 +74,13 @@ const DriverDocuments = () => {
                 gap-6
               "
             >
-              {items.map((item) => (
+                {document?.features
+                ?.slice()
+                .sort((a, b) => a.order - b.order)
+                .map((feature, index) => (
+          
                 <div
-                  key={item.title}
+                  key={feature.id}
                   className="flex items-start gap-4 min-w-0"
                 >
                   {/* Иконка */}
@@ -92,8 +92,8 @@ const DriverDocuments = () => {
                     "
                   >
                     <Image
-                      src={item.icon}
-                      alt=""
+                      src={icons[index % icons.length]}             
+                        alt=""
                       className="w-6 h-6 object-contain"
                     />
                   </div>
@@ -107,7 +107,7 @@ const DriverDocuments = () => {
                         text-custom-primary
                       "
                     >
-                      {item.title}
+                      {feature.title}
                     </h3>
 
                     <p
@@ -116,7 +116,7 @@ const DriverDocuments = () => {
                         leading-normal text-black
                       "
                     >
-                      {item.description}
+                      {feature.description}
                     </p>
                   </div>
                 </div>
