@@ -15,8 +15,8 @@ const page = () => {
         title={data?.banner_title || "Печать книг"}
         description={data?.banner_description || "Современные технологии, надежная защита и высокий уровень качества."}
         breadcrumbs={[
-          { label: "Деятельность", href: "/" },
-          { label: "Печать книг", href: "/printing" },
+          { label: "Деятельность", href: "" },
+          { label: "Печать книг", href: "/priting" },
         ]}
         bgImage="/fon.svg"
       />

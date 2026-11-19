@@ -5,18 +5,19 @@ import Star from "./img/Star.svg";
 import Vector from "./img/Vector.svg";
 import Settings from "./img/Settings.svg";
 import { useDocuments } from "@/app/(pages)/document/model/useDocuments";
+import Bitcoin from "./img/bitcoin-icons_car-filled.svg"
 
 
 const icons = [
   
     
      Vector,
-  
+   Bitcoin
+     ,
     
      Settings,
  
-  
-     Settings,
+ 
   
  Star,
   
