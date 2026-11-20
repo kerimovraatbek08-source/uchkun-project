@@ -12,6 +12,7 @@ variables:
 
 
 build&push:
+  timeout: 20m
   before_script:
     - mkdir -p .docker
     - |
