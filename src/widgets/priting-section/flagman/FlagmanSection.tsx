@@ -10,7 +10,7 @@ const FlagmanSection = () => {
     <div className="container my-20 ">
       <div className="flex justify-between items-stretch gap-[4%] max-[767px]:flex-col ">
         <div className="w-[52%] flex flex-col justify-center  max-[767px]:w-full ">
-          <h2 className=" text-[47px]  max-w-[652px] text-custom-primary leading-[1.5] max-[500px]:max-w-[295px] max-[400px]:text-[32px] max-[400px]:leading-[100%]  ">
+          <h2 className=" text-[47px]  max-w-[652px] text-custom-primary leading-[1.5] max-[500px]:max-w-[295px] max-[400px]:text-[32px] max-[400px]:leading-[100%] font-semibold ">
             {data?.about_title}
           </h2>
           <p className="block leading-[1.5] mt-[5%] text-[clamp(14px,1.7vw,24px)] max-w-[clamp(708px,1.7vw,340)] max-[767px]:mb-[40px] max-[400px]:max-w-[340px] max-[400px]:my-[30px]">
