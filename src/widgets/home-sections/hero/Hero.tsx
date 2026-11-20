@@ -123,18 +123,8 @@ export function Hero({ banners }: HeroProps) {
             />
           ))}
         </div>
-        <div
-          className="absolute right-[80px] bottom-[44px] grid h-[60px] w-[60px] place-items-center rounded-full bg-[#00249c] max-[1050px]:right-[24px] max-[1050px]:bottom-[24px] max-[1050px]:h-[50px] max-[1050px]:w-[50px] max-[600px]:right-[10px] max-[600px]:bottom-[-398px] max-[600px]:z-[2]"
-          aria-hidden="true"
-        >
-          <img
-            src="/figma/529d1.svg"
-            width={24}
-            height={24}
-            alt=""
-            className="max-[1050px]:h-[20px] max-[1050px]:w-[20px]"
-          />
-        </div>
+
+      
       </div>
     </section>
   );
