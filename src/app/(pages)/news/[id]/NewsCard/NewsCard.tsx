@@ -6,6 +6,7 @@ import Link from "next/link";
 
 import CardImage from "../../img/card.png";
 import CardImageMobile from "../../img/news-card.png";
+import { useTranslations } from "next-intl";
 
 interface NewsCardProps {
   id: number;
@@ -18,6 +19,7 @@ export default function NewsCard({
   title,
   short_description,
 }: NewsCardProps) {
+  const t = useTranslations("News");
   return (
     <Link
       href={`/news/${id}`}
@@ -32,7 +34,7 @@ export default function NewsCard({
       <div className="absolute inset-x-0 top-0 h-[150px] sm:h-[218px] lg:h-[162px]">
         <Image
           src={CardImage}
-          alt="Новости ОАО «Учкун»"
+          alt={t("imageAlt")}
           fill
           sizes="(min-width: 1200px) 414px, 0px"
           className="hidden rounded-t-[4px] object-cover lg:block"
@@ -40,7 +42,7 @@ export default function NewsCard({
 
         <Image
           src={CardImageMobile}
-          alt="Новости ОАО «Учкун»"
+          alt={t("imageAlt")}
           fill
           sizes="(max-width: 639px) 156px, (max-width: 1199px) 350px, 0px"
           className="rounded-t-[10px] object-cover lg:hidden"

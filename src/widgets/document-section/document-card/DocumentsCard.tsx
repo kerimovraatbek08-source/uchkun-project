@@ -13,13 +13,7 @@ const icons = [Security, Settings, Star];
 
 export const DocumentsCard = () => {
   const { data } = useDocuments();
-
   const document = data?.find((item) => item.id === 3);
-
-  const features = document?.features
-    ?.slice()
-    .sort((a, b) => a.order - b.order)
-    .slice(0, 3);
 
   return (
     <section className="w-full border-y border-custom-primary bg-white">
@@ -80,80 +74,96 @@ export const DocumentsCard = () => {
               min-[1024px]:gap-[20px]
             "
           >
-            {features?.map((feature, index) => {
-              const dark = index !== 1;
+            {document?.features
+              ?.slice()
+              .sort((a, b) => a.order - b.order)
+              .map((feature, index) => {
+                const dark = index % 2 === 0;
 
-              return (
-                <article
-                  key={feature.id}
-                  style={{
-                    background: dark
-                      ? "linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(0,36,156,0.3) 100%), #00249C"
-                      : "linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(0,36,156,0.5) 100%), #FFFFFF",
-                  }}
-                  className={`
-                    relative box-border
-                    aspect-[250/230]
-                    w-full min-w-0
-                    overflow-hidden
-                    rounded-[15px]
-
-                    ${dark ? "text-white" : "text-custom-primary"}
-
-                    min-[500px]:rounded-[10px]
-                    min-[1024px]:rounded-[15px]
-                  `}
-                >
-                  {/* Иконка */}
-                  <Image
-                    src={icons[index]}
-                    alt={feature.title}
-                    width={35}
-                    height={35}
+                return (
+                  <article
+                    key={feature.id}
                     className={`
-                      absolute
-                      left-[8%]
-                      top-[14%]
-                      h-[35px]
-                      w-[35px]
-                      object-contain
-                      ${dark ? "brightness-0 invert" : ""}
+                      relative box-border
+                      aspect-[320/294] w-full min-w-0
+                      overflow-hidden rounded-[15px]
+                      ${
+                        dark
+                          ? "bg-custom-primary"
+                          : "bg-[#00249C]/[0.50] border border-[#00249C]/20 shadow-sm"
+                      }
+
+                      min-[500px]:aspect-[131/121]
+                      min-[500px]:rounded-[8px]
+
+                      min-[1024px]:aspect-[250/230]
+                      min-[1024px]:rounded-[15px]
                     `}
-                  />
-
-                  {/* Заголовок и описание */}
-                  <div
-                    className="
-                      absolute
-                      left-[8%]
-                      right-[8%]
-                      top-[39%]
-                    "
                   >
-                    <h3
+                    <Image
+                      src={icons[index % icons.length]}
+                      alt={feature.title}
+                      width={44}
+                      height={44}
                       className="
-                        mb-[10px]
-                        text-[14px]
-                        font-medium
-                        leading-[17px]
-                      "
-                    >
-                      {feature.title}
-                    </h3>
+                        absolute left-[8%] top-[10.5%]
+                        h-[15%] w-[15%] object-contain
 
-                    <p
-                      className="
-                        text-[14px]
-                        font-normal
-                        leading-[17px]
+                        min-[500px]:left-[7.5%]
+                        min-[500px]:top-[13%]
+
+                        min-[1024px]:left-[8.8%]
+                        min-[1024px]:top-[14%]
+                        min-[1024px]:h-[15.2%]
+                        min-[1024px]:w-[15.2%]
                       "
+                    />
+
+                    <div
+                      className={`
+                        absolute left-[8%] right-[8%] top-[39%]
+                        ${dark ? "text-white" : "text-custom-primary"}
+
+                        min-[500px]:left-[7.5%]
+                        min-[500px]:right-[7.5%]
+                        min-[500px]:top-[39%]
+                      `}
                     >
-                      {feature.description}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
+                      <h3
+                        className="
+                          mb-[3%] text-[clamp(13px,4.5vw,18px)]
+                          font-medium leading-[1.22]
+
+                          min-[500px]:mb-0
+                          min-[500px]:text-[clamp(8px,1vw,10px)]
+                          min-[500px]:leading-[1.2]
+
+                          min-[1024px]:mb-[3%]
+                          min-[1024px]:text-[clamp(11px,1.1vw,14px)]
+                          min-[1024px]:leading-[1.22]
+                        "
+                      >
+                        {feature.title}
+                      </h3>
+
+                      <p
+                        className={`
+                          text-[clamp(12px,4vw,16px)]
+                          font-normal leading-[1.25]
+
+                          min-[500px]:hidden
+
+                          min-[1024px]:block
+                          min-[1024px]:text-[clamp(10px,1.1vw,14px)]
+                          min-[1024px]:leading-[1.22]
+                        `}
+                      >
+                        {feature.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
           </div>
         </div>
       </div>

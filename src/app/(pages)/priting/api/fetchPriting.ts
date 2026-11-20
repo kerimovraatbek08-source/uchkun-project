@@ -13,13 +13,16 @@ export interface PrintingFlagman {
   image: string | null;
   about_image_caption: string;
 }
-export interface PrintingInfo {
+export interface PrintingAdvantage {
   id: number;
   title: string;
   description: string;
-  image: string | null;
-    quote: string;
+  icon: string;
+}
 
+export interface PrintingInfo {
+  advantages: PrintingAdvantage[];
+  quote: string;
 }
 
 export const fetchPrintingBanner = (locale: string = "ru") =>
@@ -32,8 +35,8 @@ export const fetchPrintingFlagman = (locale: string = "ru") =>
     params: { lang: locale },
     headers: { "Accept-Language": locale },
   });
-  export const fetchPrintingInfo = (locale: string = "ru") =>
-  $api.get<PrintingInfo[], PrintingInfo[]>("/print-books/", {
+export const fetchPrintingInfo = (locale: string = "ru") =>
+  $api.get<PrintingInfo, PrintingInfo>("/print-books/", {
     params: { lang: locale },
     headers: { "Accept-Language": locale },
   });

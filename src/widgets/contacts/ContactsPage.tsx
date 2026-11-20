@@ -1,12 +1,17 @@
-const address = "Кыргызская Республика, г. Бишкек, ул. С. Ибраимова, 24/5";
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useContacts } from "@/app/(pages)/contacts/model/useContacts";
+
+const defaultEmail = "info@oaouchkun.kg";
 const mapEmbedUrl =
   "https://www.openstreetmap.org/export/embed.html?bbox=74.600823%2C42.854872%2C74.628291%2C42.86927&layer=mapnik&marker=42.862071%2C74.614557";
 const routeUrl = "https://2gis.kg/bishkek/geo/74.614557,42.862071";
 
-const phones = [
-  { name: "Приемная", value: "+996 509 808 280", number: "+996509808280" },
-  { name: "Общий отдел", value: "+996 700 099 049", number: "+996700099049" },
-  { name: "Пресса", value: "+996 990 070 031", number: "+996990070031" },
+const defaultPhones = [
+  { key: "reception", value: "+996 509 808 280", number: "+996509808280" },
+  { key: "general", value: "+996 700 099 049", number: "+996700099049" },
+  { key: "press", value: "+996 990 070 031", number: "+996990070031" },
 ] as const;
 
 function ContactIcon({ type }: { type: "pin" | "phone" | "mail" }) {
@@ -51,30 +56,56 @@ function ContactIcon({ type }: { type: "pin" | "phone" | "mail" }) {
 }
 
 export function ContactsPage() {
+  const t = useTranslations("Contacts");
+  const { data } = useContacts();
+  const address = data?.info?.address || t("defaultAddress");
+  const email = data?.info?.email || defaultEmail;
+  const apiPhones = (data?.phones ?? [])
+    .map((phone, index) => {
+      const value = phone.value || phone.phone || phone.number || "";
+      if (!value) return null;
+
+      return {
+        id: phone.id ?? index,
+        name: phone.name || phone.title || phone.label || t("phone"),
+        value,
+        number: value.replace(/[^\d+]/g, ""),
+      };
+    })
+    .filter((phone) => phone !== null);
+  const phones = apiPhones.length
+    ? apiPhones
+    : defaultPhones.map((phone) => ({
+        id: phone.key,
+        name: t(phone.key),
+        value: phone.value,
+        number: phone.number,
+      }));
+
   return (
     <main className="w-full flex-1 bg-[#f7f7f7] text-[#00249c]">
       <div className="mx-auto w-full container px-[16px] pb-[70px] pt-[34px] min-[601px]:px-[30px] min-[601px]:pb-[80px] min-[1100px]:px-[80px]">
         <section
-          aria-label="Контактная информация"
+          aria-label={t("contactInfoLabel")}
           className="grid grid-cols-1 gap-[9px] min-[601px]:grid-cols-2 min-[601px]:gap-[13px] min-[1100px]:grid-cols-3 min-[1100px]:gap-[35px]"
         >
           <article className="min-h-[165px] rounded-[8px] bg-gradient-to-b from-white to-[#b5c1e5] px-[20px] py-[20px] min-[601px]:min-h-[175px] min-[601px]:px-[17px] min-[1100px]:min-h-[212px] min-[1100px]:px-[30px] min-[1100px]:py-[26px]">
             <ContactIcon type="pin" />
             <h2 className="mt-[14px] text-[20px] leading-tight font-normal min-[601px]:mt-[9px] min-[1100px]:mt-[17px] min-[1100px]:text-[24px]">
-              Адрес офиса
+              {t("addressTitle")}
             </h2>
             <p className="mt-[10px] text-[14px] leading-[1.2] min-[1100px]:mt-[12px] min-[1100px]:text-[16px]">
-              Адрес: {address}
+              {t("addressLabel")}: {address}
             </p>
           </article>
           <article className="min-h-[165px] rounded-[8px] bg-gradient-to-b from-[#052ba9] to-[#506bbb] px-[20px] py-[20px] text-white min-[601px]:min-h-[175px] min-[601px]:px-[17px] min-[1100px]:min-h-[212px] min-[1100px]:px-[30px] min-[1100px]:py-[26px]">
             <ContactIcon type="phone" />
             <h2 className="mt-[14px] text-[20px] leading-tight font-normal min-[601px]:mt-[9px] min-[1100px]:mt-[17px] min-[1100px]:text-[24px]">
-              Телефоны
+              {t("phonesTitle")}
             </h2>
             <ul className="mt-[9px] text-[14px] leading-[1.15] min-[1100px]:mt-[12px] min-[1100px]:text-[16px]">
               {phones.map((phone) => (
-                <li key={phone.name}>
+                <li key={phone.id}>
                   {phone.name}:{" "}
                   <a className="hover:underline" href={`tel:${phone.number}`}>
                     {phone.value}
@@ -86,30 +117,30 @@ export function ContactsPage() {
           <article className="min-h-[165px] rounded-[8px] bg-gradient-to-b from-white to-[#b5c1e5] px-[20px] py-[20px] min-[601px]:col-span-2 min-[601px]:min-h-[175px] min-[601px]:px-[17px] min-[1100px]:col-span-1 min-[1100px]:min-h-[212px] min-[1100px]:px-[30px] min-[1100px]:py-[26px]">
             <ContactIcon type="mail" />
             <h2 className="mt-[14px] text-[20px] leading-tight font-normal min-[601px]:mt-[9px] min-[1100px]:mt-[17px] min-[1100px]:text-[24px]">
-              Электронная почта
+              {t("emailTitle")}
             </h2>
             <p className="mt-[10px] text-[14px] min-[1100px]:mt-[12px] min-[1100px]:text-[16px]">
-              E-mail:{" "}
-              <a className="hover:underline" href="mailto:info@oaouchkun.kg">
-                info@oaouchkun.kg
+              {t("emailLabel")}{" "}
+              <a className="hover:underline" href={`mailto:${email}`}>
+                {email}
               </a>
             </p>
           </article>
         </section>
 
         <section
-          aria-label="Расположение нашего офиса"
+          aria-label={t("mapSectionLabel")}
           className="mt-[40px] flex flex-col overflow-hidden rounded-[8px] min-[601px]:mt-[39px] min-[601px]:flex-row min-[1100px]:mt-[40px]"
         >
           <div className="flex min-h-[222px] flex-col justify-center bg-gradient-to-b from-[#002cae] to-[#4768bd] px-[20px] py-[32px] text-white min-[601px]:min-h-[235px] min-[601px]:min-w-[140px] min-[601px]:w-[31%] min-[601px]:px-[15px] min-[1100px]:min-h-[350px] min-[1100px]:w-[31%] min-[1100px]:px-[30px]">
             <p className="text-[14px] leading-4 uppercase min-[1100px]:text-[16px]">
-              Наш офис
+              {t("ourOffice")}
             </p>
             <h2 className="mt-[13px] max-w-[248px] text-[24px] leading-[1.12] font-normal min-[601px]:text-[18px] min-[1100px]:mt-[20px] min-[1100px]:text-[28px]">
-              Мы находимся в Бишкеке
+              {t("inBishkek")}
             </h2>
             <p className="mt-[12px] max-w-[248px] text-[14px] leading-[1.25] min-[1100px]:mt-[18px] min-[1100px]:text-[16px]">
-              Вы можете посетить нас лично или связаться любым удобным способом.
+              {t("mapDescription")}
             </p>
             <a
               href={routeUrl}
@@ -118,17 +149,17 @@ export function ContactsPage() {
               className="mt-[19px] inline-flex min-h-[36px] w-fit items-center justify-center gap-[8px] rounded-[9px] bg-white px-[16px] text-[14px] font-medium text-[#00249c] transition-colors hover:bg-[#e7edff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[1100px]:mt-[24px] min-[1100px]:min-h-[48px] min-[1100px]:px-[24px] min-[1100px]:text-[16px]"
             >
               <span className="min-[601px]:hidden min-[1100px]:inline">
-                Открыть в 2GIS
+                {t("openMap")}
               </span>
               <span className="hidden min-[601px]:inline min-[1100px]:hidden">
-                Посмотреть маршрут
+                {t("viewRoute")}
               </span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
           <div className="h-[280px] min-w-0 flex-1 bg-[#eeeade] min-[601px]:h-[235px] min-[1100px]:h-[350px]">
             <iframe
-              title="Карта офиса ОАО «Учкун» в Бишкеке"
+              title={t("mapFrameTitle")}
               src={mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

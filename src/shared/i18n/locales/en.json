@@ -1,4 +1,141 @@
 {
+  "Common": {
+    "home": "Home",
+    "homeLabel": "Uchkun — home",
+    "mainNavigation": "Main navigation",
+    "goToSearch": "Go to search",
+    "chooseLanguage": "Choose language",
+    "openMobileMenu": "Open mobile menu",
+    "openTabletMenu": "Open tablet menu",
+    "closeMenuOutside": "Close menu by clicking outside",
+    "mobileNavigation": "Mobile navigation",
+    "closeMobileMenu": "Close mobile menu",
+    "tabletNavigation": "Tablet navigation",
+    "closeTabletMenu": "Close tablet menu",
+    "submenuFor": "Subsections: {label}",
+    "loading": "Loading"
+  },
+  "Footer": {
+    "homeLabel": "Uchkun — home",
+    "copyright": "© 2011–2026 OJSC Uchkun — a printing company of national importance.",
+    "rights": "Materials may be copied only with written permission from the administration."
+  },
+  "Metadata": {
+    "siteTitle": "Uchkun",
+    "siteDescription": "Reliable production for the benefit of Kyrgyzstan",
+    "enterpriseTitle": "About the Enterprise | Uchkun",
+    "enterpriseDescription": "Information about OJSC Uchkun."
+  },
+  "Errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "Like a misprint in a print run, this page has been sent to recycling. The rest of our site is working just fine!",
+    "homeButton": "Go to home",
+    "serverErrorTitle": "Server error",
+    "serverErrorDescription": "An unexpected server error occurred. We are working to fix it. Please try refreshing the page.",
+    "retryButton": "Refresh page",
+    "bookAlt": "A flying book"
+  },
+  "Hero": {
+    "button": "Learn more",
+    "fallbackTitle": "Public trust is built on quality printing.",
+    "fallbackSubtitle": "Reliable production for the benefit of Kyrgyzstan",
+    "fallbackMobileSubtitle": "Secure documents, modern printing, and solutions trusted by the state.",
+    "passport": "PASSPORT",
+    "identityCard": "IDENTITY CARD",
+    "republic": "KYRGYZ REPUBLIC",
+    "slidesLabel": "Main banner slides",
+    "showSlide": "Show slide {number}",
+    "reliability": "Reliability",
+    "reliabilityText": "Quality and safety standards",
+    "experience": "Experience",
+    "experienceText": "Over 100 years of successful work",
+    "responsibility": "Responsibility",
+    "responsibilityText": "Contributing to regional and community development"
+  },
+  "Home": {
+    "aboutTitle": "About us",
+    "aboutLead": "We create value for future generations",
+    "aboutDescription": "Uchkun is a modern enterprise that brings together long-standing experience, modern technology, and a professional team. We produce quality goods, expand production capacity, and contribute to Kyrgyzstan's economic development.",
+    "aboutMobileTitle": "Experience and reliability in service of the state",
+    "aboutMobileParagraph1": "Since 1926, OJSC Uchkun has been a leading producer of secure printed products and government documents in the Kyrgyz Republic.",
+    "aboutMobileParagraph2": "We combine decades of experience with modern technology to deliver quality, security, and the trust of millions of citizens.",
+    "moreAbout": "More about the enterprise",
+    "stat1": "Employees",
+    "stat2": "Revenue in 2025, som",
+    "stat3": "Biometric passports",
+    "stat4": "Our history began",
+    "directionsTitle": "Our areas of work",
+    "direction1": "Documents",
+    "direction2": "Secure printing",
+    "direction3": "Marking",
+    "direction4": "Book printing",
+    "newsTitle": "News",
+    "newsFallbackTitle": "OJSC Uchkun prepared 10,000 more government documents for graduates than last year",
+    "newsFallbackDescription": "In 2026, OJSC Uchkun provided graduates with government documents under an agreement with the Ministry of Education."
+  },
+  "Search": {
+    "title": "Find what you need",
+    "description": "Search the site to quickly find information, pages, and more.",
+    "placeholder": "Enter a search term",
+    "searchLabel": "Search the site",
+    "submitLabel": "Search",
+    "loading": "Searching…",
+    "empty": "No results found for your search",
+    "minQuery": "Enter at least 2 characters"
+  },
+  "Enterprise": {
+    "aboutUs": "About us",
+    "heroTitle": "About the enterprise",
+    "heroDescription": "A reliable partner in industrial production and innovative solutions",
+    "documentsTitle": "Enterprise documents",
+    "documentsDescription": "Key documents governing the enterprise's activities",
+    "openCharter": "Open charter",
+    "openCertificate": "Open certificate",
+    "partnershipTitle": "International partnerships",
+    "partnershipDescription": "The enterprise develops international cooperation in secure printing, sharing production expertise, and adopting modern technologies.",
+    "partnerItem1": "Partnerships with international companies",
+    "partnerItem2": "Sharing expertise and technology",
+    "partnerItem3": "Developing production capabilities",
+    "directionsTitle": "Key areas of work",
+    "directionDescription": "Products made with modern security and authenticity verification technology",
+    "direction1": "Secure printing",
+    "direction2": "Banknote production",
+    "direction3": "Passport production",
+    "direction4": "Government documents",
+    "direction5": "Security features",
+    "direction6": "Printing production"
+  },
+  "Management": {
+    "aboutUs": "About us",
+    "pageTitle": "Management and history",
+    "directors": "Board of Directors",
+    "leaders": "Management team",
+    "history": "History",
+    "allMembers": "View all",
+    "back": "Back"
+  },
+  "Printing": {
+    "title": "Book printing",
+    "description": "Modern technology, reliable security, and high quality.",
+    "activities": "Activities",
+    "bookAlt": "Books",
+    "securePrinting": "Secure printing"
+  },
+  "Vacancies": {
+    "sendResume": "Send your résumé to:",
+    "vacancy": "VACANCY",
+    "title": "Careers",
+    "description": "Current job openings at OJSC Uchkun"
+  },
+  "News": {
+    "title": "News",
+    "bannerDescription": "Important information and official announcements from OJSC Uchkun",
+    "imageAlt": "News from OJSC Uchkun"
+  },
+  "Documents": {
+    "passportAlt": "Passport and ID card production",
+    "driverAlt": "Driver's license and vehicle registration certificate"
+  },
   "Navigation": {
     "about": "About us",
     "activities": "Activities",
@@ -12,14 +149,34 @@
     "sub_management": "Management & History",
     "sub_enterprise": "About the Enterprise"
   },
-  "Hero": {
-    "button": "Detail"
-  },
   "Marking":{
     "button":"Write to us"
   },
-  "News":{
-    "title":"News"
-   
+  "NewsDetail": {
+    "loading": "Loading news…",
+    "notFound": "News article not found.",
+    "related": "More news"
+  },
+  "Contacts": {
+    "heroTitle": "Contacts",
+    "heroDescription": "Visit us in person or contact us in whichever way is most convenient for you.",
+    "defaultAddress": "24/5 S. Ibraimov Street, Bishkek, Kyrgyz Republic",
+    "contactInfoLabel": "Contact information",
+    "addressTitle": "Office address",
+    "addressLabel": "Address",
+    "phonesTitle": "Phone numbers",
+    "phone": "Phone",
+    "reception": "Reception",
+    "general": "General department",
+    "press": "Press",
+    "emailTitle": "Email",
+    "emailLabel": "Email:",
+    "mapSectionLabel": "Office location",
+    "ourOffice": "Our office",
+    "inBishkek": "We are located in Bishkek",
+    "mapDescription": "Visit us in person or contact us in whichever way is most convenient for you.",
+    "openMap": "Open in 2GIS",
+    "viewRoute": "View directions",
+    "mapFrameTitle": "Map of OJSC Uchkun's office in Bishkek"
   }
 }

@@ -3,20 +3,21 @@ import FlagmanSection from "@/widgets/priting-section/flagman/FlagmanSection";
 import { PageHero } from "@/shared/ui/PageHero";
 import { Info } from "@/widgets/priting-section/info-section/Info";
 import { usePrintingBanner } from "./model/usePriting";
+import { useTranslations } from "next-intl";
 
 const page = () => {
- 
+  const t = useTranslations("Printing");
   const { data } = usePrintingBanner();
 
 
   return (
     <div>
       <PageHero
-        title={data?.banner_title || "Печать книг"}
-        description={data?.banner_description || "Современные технологии, надежная защита и высокий уровень качества."}
+        title={data?.banner_title || t("title")}
+        description={data?.banner_description || t("description")}
         breadcrumbs={[
-          { label: "Деятельность", href: "" },
-          { label: "Печать книг", href: "/priting" },
+          { label: t("activities"), href: "/" },
+          { label: data?.banner_title || t("title"), href: "/priting" },
         ]}
         bgImage="/fon.svg"
       />

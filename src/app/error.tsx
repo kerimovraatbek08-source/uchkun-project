@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 export default function Error({
   error,
@@ -10,6 +11,7 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations("Errors");
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -30,12 +32,11 @@ export default function Error({
           </h1>
 
           <h2 className="text-[clamp(16px,3.5vw,44px)] font-bold text-white leading-tight mb-3 md:mb-6">
-            Ошибка сервера
+            {t("serverErrorTitle")}
           </h2>
 
           <p className="text-[clamp(12px,1.8vw,36px)] text-white/90 font-light leading-[1.3] md:leading-[1.5] max-w-[95%] lg:max-w-[85%]">
-            Произошел непредвиденный сбой на сервере. Мы уже работаем над
-            устранением неполадки, пожалуйста, попробуйте обновить страницу.
+            {t("serverErrorDescription")}
           </p>
 
           <button
@@ -44,7 +45,7 @@ export default function Error({
                        px-[clamp(16px,3vw,50px)] py-[clamp(10px,1.5vw,20px)]"
           >
             <span className="text-custom-blue2 font-medium text-[clamp(12px,1.5vw,18px)]">
-              Обновить страницу
+              {t("retryButton")}
             </span>
             <svg
               className="w-[clamp(20px,3vw,64px)] h-[clamp(20px,3vw,64px)] text-[#196BAD] transform group-hover:rotate-180 transition-transform duration-500"
@@ -66,7 +67,7 @@ export default function Error({
           <div className="relative w-full aspect-[4/3] max-w-[clamp(150px,40vw,700px)]">
             <Image
               src="/книха.png"
-              alt="Летающая книга"
+              alt={t("bookAlt")}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-contain"

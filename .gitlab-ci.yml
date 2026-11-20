@@ -1,0 +1,30 @@
+include:
+  - project: "geekops/ci-cd"
+    ref: main
+    file: "/staging-gitlab-ci.yml"
+ 
+variables:
+  DOCKERFILE_PATH: ".devops/Dockerfile"
+  HELM_RELEASE_NAME: "frontend"
+  NAMESPACE: "uchkun"
+  HELM_CHART_PATH: ".devops/charts"
+  TIMEOUT: "5m0s"
+
+
+build&push:
+  before_script:
+    - mkdir -p .docker
+    - |
+      case "$CI_COMMIT_REF_NAME" in
+        "staging")
+          NEXT_PUBLIC_API_URL="$NEXT_PUBLIC_API_URL_STAGING"
+          ;;
+        "production")
+          NEXT_PUBLIC_API_URL="$NEXT_PUBLIC_API_URL_PRODUCTION"
+          ;;
+        *)
+          NEXT_PUBLIC_API_URL="https://uchkun.geekspro.kg/"
+          ;;
+      esac
+      echo "NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL" > .env
+    - !reference [.before_build, before_script]

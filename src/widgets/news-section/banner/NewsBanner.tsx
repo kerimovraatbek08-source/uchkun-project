@@ -13,7 +13,7 @@ const NewsBanner: FC = () => {
     <section className="relative mt-0 h-65 w-full overflow-hidden bg-[#B1B1B1] sm:h-83 lg:h-107">
       <Image
         src={BannerImg}
-        alt="Новости ОАО «Учкун»"
+        alt={t("imageAlt")}
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
@@ -26,7 +26,7 @@ const NewsBanner: FC = () => {
         </h1>
 
         <p className="w-full max-w-[1120px] text-sm leading-[1.2] text-white sm:max-w-[664px] sm:text-base lg:text-2xl">
-          {data?.description}
+          {data?.description ?? t("bannerDescription")}
         </p>
       </div>
     </section>

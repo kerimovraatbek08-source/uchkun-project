@@ -8,8 +8,10 @@ import Settings from "./img/arcticons_settings.svg";
 import diplom from "./img/Rectangle 41 .png";
 
 import { useDocuments } from "@/app/(pages)/document/model/useDocuments";
+import { useTranslations } from "next-intl";
 
 const PassportDocuments = () => {
+  const t = useTranslations("Documents");
   const { data } = useDocuments();
 
   // Показываем только первый документ — паспорта и ID-карты
@@ -157,8 +159,8 @@ const PassportDocuments = () => {
           "
         >
           <Image
-            src={diplom}
-            alt="Выпуск паспортов и ID-карт"
+            src={document?.image ?? diplom}
+            alt={document?.title ?? t("passportAlt")}
             fill
             priority
             sizes="(max-width: 500px) 100vw, (max-width: 1023px) 55vw, 50vw"

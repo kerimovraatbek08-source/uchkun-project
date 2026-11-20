@@ -1,84 +1,112 @@
-
 "use client";
 
-import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 
 import NewsCard from "../NewsCard/NewsCard";
-import NewsImage from "../../img/detail.png";
+import { useNews, useNewsDetail } from "../../model/useNews";
+import type { NewsDetail as NewsDetailData } from "../../api/fetchNews";
 
-import { useNews } from "../../model/useNews";
+type NewsTextField = "title" | "short_description" | "description";
+
+function getLocalizedText(
+  news: NewsDetailData,
+  field: NewsTextField,
+  locale: string,
+) {
+  const translated = news[`${field}_${locale}` as keyof NewsDetailData];
+  return typeof translated === "string" && translated.trim()
+    ? translated
+    : news[field];
+}
 
 export function NewsDetail() {
-  const params = useParams();
-  const index = Number(params.id) - 1;
+  const params = useParams<{ id: string }>();
+  const locale = useLocale();
+  const t = useTranslations("NewsDetail");
+  const newsId = Number(params.id);
+  const {
+    data: news,
+    isLoading,
+    isError,
+  } = useNewsDetail(Number.isInteger(newsId) && newsId > 0 ? newsId : 0);
+  const { data: newsList } = useNews();
 
-  const { data: newsData } = useNews();
-
-  const news = newsData?.results ?? [];
-
-  const currentNews =
-    news.length > 0 && index >= 0
-      ? news[index % news.length]
-      : undefined;
-
- 
-const otherNews = Array.from({ length: 3 }, (_, itemIndex) => {
-  const newsIndex = (index + itemIndex + 1) % news.length;
-
-  return {
-    ...news[newsIndex],
-    pageIndex: newsIndex + 1,
-  };
-}).filter((item) => item);
-
-
-  if (!currentNews) {
-    return null;
+  if (!Number.isInteger(newsId) || newsId < 1) {
+    return <p className="mx-auto max-w-[846px] px-4 py-16">{t("notFound")}</p>;
   }
+
+  if (isLoading) {
+    return <p className="mx-auto max-w-[846px] px-4 py-16">{t("loading")}</p>;
+  }
+
+  if (isError || !news) {
+    return <p className="mx-auto max-w-[846px] px-4 py-16">{t("notFound")}</p>;
+  }
+
+  const title = getLocalizedText(news, "title", locale);
+  const shortDescription = getLocalizedText(
+    news,
+    "short_description",
+    locale,
+  );
+  const description = getLocalizedText(news, "description", locale);
+  const relatedNews = (newsList?.results ?? [])
+    .filter((item) => item.id !== news.id)
+    .slice(0, 3);
 
   return (
     <main className="mx-auto w-full max-w-[1440px] px-4 pb-10 pt-7 sm:px-6 lg:px-0 lg:pt-[112px]">
       <article className="mx-auto w-full max-w-[846px]">
         <h1 className="mb-4 text-[16px] font-bold leading-[1.2] text-black sm:text-[24px]">
-          {currentNews.title}
+          {title}
         </h1>
 
-        <div className="relative mx-auto mb-4 aspect-[328/196] w-full overflow-hidden sm:aspect-[720/340] lg:aspect-[846/340]">
-          <Image
-            src={NewsImage}
-            alt="Новости ОАО «Учкун»"
-            fill
-            priority
-            sizes="(max-width: 639px) 328px, (max-width: 1023px) 720px, 846px"
-            className="object-cover"
-          />
-        </div>
+        {news.image && (
+          <div className="relative mx-auto mb-4 aspect-[328/196] w-full overflow-hidden sm:aspect-[720/340] lg:aspect-[846/340]">
+            <img
+              src={news.image}
+              alt={title}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        )}
 
-        <div className="whitespace-pre-line text-[14px] leading-[1.2] text-black sm:text-[18px]">
-          {currentNews.short_description}
+        <time
+          dateTime={news.created_at}
+          className="mb-4 block text-[13px] text-[#747474] sm:text-[15px]"
+        >
+          {new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(
+            new Date(`${news.created_at}T00:00:00`),
+          )}
+        </time>
+
+        <p className="mb-4 whitespace-pre-line text-[14px] font-medium leading-[1.45] text-black sm:text-[18px]">
+          {shortDescription}
+        </p>
+        <div className="whitespace-pre-line text-[14px] leading-[1.5] text-black sm:text-[18px]">
+          {description}
         </div>
       </article>
 
-      <section className="mx-auto mt-12 w-full max-w-[1282px] sm:mt-16">
-        <h2 className="mb-5 text-center text-[16px] font-semibold leading-[1.2] text-black sm:text-[24px]">
-          Другие новости
-        </h2>
-
-       
-<div className="mx-auto grid w-full grid-cols-2 gap-3 sm:gap-4 min-[1200px]:grid-cols-3">
-  {otherNews.map((item, index) => (
-    <div key={`${item.id}-${index}`} className="min-w-0">
-      <NewsCard
-        id={item.pageIndex}
-        title={item.title}
-        short_description={item.short_description}
-      />
-    </div>
-  ))}
-</div>
-
-      </section>
+      {relatedNews.length > 0 && (
+        <section className="mx-auto mt-12 w-full max-w-[1282px] sm:mt-16">
+          <h2 className="mb-5 text-center text-[16px] font-semibold leading-[1.2] text-black sm:text-[24px]">
+            {t("related")}
+          </h2>
+          <div className="mx-auto grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedNews.map((item) => (
+              <div key={item.id} className="mx-auto w-full max-w-[414px] min-w-0">
+                <NewsCard
+                  id={item.id}
+                  title={item.title}
+                  short_description={item.short_description}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }
