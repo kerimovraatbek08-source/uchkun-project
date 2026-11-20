@@ -130,7 +130,11 @@
   "News": {
     "title": "News",
     "bannerDescription": "Important information and official announcements from OJSC Uchkun",
-    "imageAlt": "News from OJSC Uchkun"
+    "imageAlt": "News from OJSC Uchkun",
+    "loading": "Loading news…",
+    "loadError": "Could not load news.",
+    "empty": "There are no news articles yet.",
+    "openArticle": "Open news article"
   },
   "Documents": {
     "passportAlt": "Passport and ID card production",
@@ -156,6 +160,13 @@
     "loading": "Loading news…",
     "notFound": "News article not found.",
     "related": "More news"
+  },
+  "FloatingContacts": {
+    "title": "Quick contacts",
+    "open": "Open quick contacts",
+    "close": "Close quick contacts",
+    "expandedLabel": "Social media and messengers",
+    "openService": "Open: {name}"
   },
   "Contacts": {
     "heroTitle": "Contacts",

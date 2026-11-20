@@ -2,8 +2,11 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
+import Image from "next/image";
+import { useState } from "react";
+import detailFallback from "../../img/detail.png";
 
-import NewsCard from "../NewsCard/NewsCard";
+import { NewsCard } from "@/widgets/news-section/card/NewsCard";
 import { useNews, useNewsDetail } from "../../model/useNews";
 import type { NewsDetail as NewsDetailData } from "../../api/fetchNews";
 
@@ -25,6 +28,7 @@ export function NewsDetail() {
   const locale = useLocale();
   const t = useTranslations("NewsDetail");
   const newsId = Number(params.id);
+  const [failedImage, setFailedImage] = useState<string | null>(null);
   const {
     data: news,
     isLoading,
@@ -64,10 +68,13 @@ export function NewsDetail() {
 
         {news.image && (
           <div className="relative mx-auto mb-4 aspect-[328/196] w-full overflow-hidden sm:aspect-[720/340] lg:aspect-[846/340]">
-            <img
-              src={news.image}
+            <Image
+              src={failedImage === news.image ? detailFallback : news.image}
               alt={title}
-              className="absolute inset-0 h-full w-full object-cover"
+              fill
+              sizes="(min-width: 1024px) 846px, (min-width: 640px) 720px, 100vw"
+              onError={() => setFailedImage(news.image)}
+              className="object-cover"
             />
           </div>
         )}
@@ -96,13 +103,7 @@ export function NewsDetail() {
           </h2>
           <div className="mx-auto grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {relatedNews.map((item) => (
-              <div key={item.id} className="mx-auto w-full max-w-[414px] min-w-0">
-                <NewsCard
-                  id={item.id}
-                  title={item.title}
-                  short_description={item.short_description}
-                />
-              </div>
+              <NewsCard key={item.id} item={item} />
             ))}
           </div>
         </section>

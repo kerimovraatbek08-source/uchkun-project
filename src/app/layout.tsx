@@ -4,6 +4,7 @@ import { Header, Footer } from "@/widgets";
 import { cn } from "@/shared/api/utils";
 import { QueryProvider } from "@/shared/api/query-provider";
 import { Preloader } from "@/widgets";
+import { FloatingContacts } from "@/widgets/floating-contacts/FloatingContacts";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
@@ -40,6 +41,7 @@ export default async function RootLayout({
             <Header />
             {children}
             <Footer />
+            <FloatingContacts />
           </QueryProvider>
         </NextIntlClientProvider>
       </body>
