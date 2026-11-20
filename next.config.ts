@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
         hostname: "uchkun.geekspro.kg",
         pathname: "/**",
       },
+      {
+        protocol: "http",
+        hostname: "uchkun-s3-minio",
+        port: "9000",
+        pathname: "/**",
+      },
     ],
   },
 };

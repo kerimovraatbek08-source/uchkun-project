@@ -11,6 +11,7 @@ export function Preloader() {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const interval = setInterval(() => {
@@ -24,7 +25,12 @@ export function Preloader() {
       });
     }, 60);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      // Also release the lock if navigation/unmount happens before the
+      // preloader's completion timer fires.
+      document.body.style.overflow = previousOverflow;
+    };
   }, []);
 
   useEffect(() => {
@@ -33,7 +39,7 @@ export function Preloader() {
 
       const hideTimer = setTimeout(() => {
         setIsVisible(false);
-        document.body.style.overflow = "unset";
+        document.body.style.overflow = "";
       }, 900);
 
       return () => {
