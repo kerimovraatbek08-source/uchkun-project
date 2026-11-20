@@ -16,6 +16,7 @@ export interface News {
     title: string;
     short_description: string;
     image: string | null;
+    created_at: string;
   }[];
 }
 
