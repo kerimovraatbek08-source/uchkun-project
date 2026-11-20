@@ -1,9 +1,12 @@
-"use client"
+
+"use client";
+
 import Image from "next/image";
 
 import Security from "./img/gcp_security.svg";
 import Settings from "./img/arcticons_settings.svg";
 import Star from "./img/Star.svg";
+
 import { useDocuments } from "@/app/(pages)/document/model/useDocuments";
 
 const icons = [Security, Settings, Star];
@@ -13,45 +16,35 @@ export const DocumentsCard = () => {
   const document = data?.find((item) => item.id === 3);
 
   return (
-    <section className="w-full min-w-0 border-y border-custom-primary bg-white">
+    <section className="w-full border-y border-custom-primary bg-white">
       <div className="container">
         <div
           className="
-            flex w-full min-w-0 flex-col items-center
-            gap-8 py-[10%]
-
+            flex w-full flex-col gap-8 py-10
             min-[500px]:flex-row
             min-[500px]:items-center
             min-[500px]:justify-between
             min-[500px]:gap-[3%]
-            min-[500px]:py-[4%]
-
             min-[1024px]:gap-[4%]
-            min-[1024px]:py-[3.5%]
+            min-[1024px]:py-[70px]
           "
         >
-          {/* Текстовый блок */}
+          {/* Текст слева */}
           <div
             className="
               w-full min-w-0
-
               min-[500px]:w-[30%]
               min-[500px]:shrink-0
-
-              min-[1024px]:w-[30%]
               min-[1024px]:max-w-[422px]
             "
           >
             <h2
               className="
-                mb-[5%] text-[clamp(18px,5vw,20px)]
-                font-normal leading-[1.15]
-                text-custom-primary
-
-                min-[500px]:mb-[5%]
-                min-[500px]:text-[clamp(12px,1.6vw,16px)]
-
-                min-[1024px]:text-[clamp(20px,2vw,28px)]
+                mb-5 font-normal text-custom-primary
+                text-[20px] leading-[1.3]
+                min-[500px]:text-[16px]
+                min-[1024px]:text-[28px]
+                min-[1024px]:leading-[36px]
               "
             >
               {document?.title}
@@ -59,32 +52,26 @@ export const DocumentsCard = () => {
 
             <p
               className="
-                text-[clamp(14px,4vw,16px)]
-                font-normal leading-[1.55]
-                text-custom-primary
-
-                min-[500px]:text-[clamp(9px,1vw,12px)]
-                min-[500px]:leading-[1.4]
-
-                min-[1024px]:text-[clamp(12px,1.15vw,16px)]
-                min-[1024px]:leading-[1.55]
+                text-custom-primary font-normal
+                text-[14px] leading-[1.55]
+                min-[500px]:text-[12px]
+                min-[1024px]:text-[16px]
+                min-[1024px]:leading-[25px]
               "
             >
               {document?.description}
             </p>
           </div>
 
-          {/* Карточки */}
+          {/* Три карточки */}
           <div
             className="
-              grid w-full grid-cols-1 gap-[4%]
-
+              grid w-full grid-cols-1 gap-4
               min-[500px]:w-[67%]
               min-[500px]:grid-cols-3
-              min-[500px]:gap-[2%]
-
+              min-[500px]:gap-[10px]
               min-[1024px]:w-[66%]
-              min-[1024px]:gap-[2.5%]
+              min-[1024px]:gap-[20px]
             "
           >
             {document?.features

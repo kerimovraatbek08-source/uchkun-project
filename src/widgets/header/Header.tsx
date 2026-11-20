@@ -53,6 +53,14 @@ export const Header = () => {
     window.location.reload();
   };
 
+  // The header survives App Router navigation. Close any open menu when the
+  // route changes so its scroll lock is always released after client routing.
+  useEffect(() => {
+    setMenuOpen(false);
+    setLanguageOpen(false);
+    setExpanded(null);
+  }, [pathname]);
+
   useEffect(() => {
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {

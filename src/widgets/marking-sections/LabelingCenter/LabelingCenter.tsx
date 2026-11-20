@@ -21,11 +21,18 @@ export const LabelingCenter = () => {
                 </div>
 
                 <div className="w-full h-full overflow-hidden rounded-[20px] md:col-start-2 md:row-start-1 xl:row-span-2 shadow-sm">
-                    <img
-                        src={data?.center.image || ""}
-                        alt={data?.center.title}
-                        className="w-full h-full min-h-[313px] xl:h-full object-cover rounded-[20px]"
-                    />
+                    {data?.center.image ? (
+                        <img
+                            src={data.center.image}
+                            alt={data.center.title ?? ""}
+                            className="w-full h-full min-h-[313px] xl:h-full object-cover rounded-[20px]"
+                        />
+                    ) : (
+                        <div
+                            aria-hidden="true"
+                            className="min-h-[313px] h-full w-full rounded-[20px] bg-gradient-to-br from-[#dce5ff] via-[#9cafe6] to-[#00249c] xl:h-full"
+                        />
+                    )}
                 </div>
 
                 <div className="md:col-span-2 xl:col-span-1 xl:col-start-1 xl:row-start-2 flex flex-col md:flex-row xl:flex-row gap-[30px] justify-between items-stretch">
