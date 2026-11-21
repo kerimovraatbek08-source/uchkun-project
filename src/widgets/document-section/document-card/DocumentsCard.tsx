@@ -89,8 +89,8 @@ export const DocumentsCard = () => {
                       overflow-hidden rounded-[15px]
                       ${
                         dark
-                          ? "bg-custom-primary"
-                          : "bg-[#00249C]/[0.50] border border-[#00249C]/20 shadow-sm"
+                          ? "bg-gradient-to-br from-[#536fbd] to-[#00249c]"
+                          : "border border-[#dce2f1] bg-gradient-to-br from-[#d6def9] to-[#203f95] shadow-sm"
                       }
 
                       min-[500px]:aspect-[131/121]
@@ -122,7 +122,7 @@ export const DocumentsCard = () => {
                     <div
                       className={`
                         absolute left-[8%] right-[8%] top-[39%]
-                        ${dark ? "text-white" : "text-custom-primary"}
+                        ${dark ? "text-white" : "text-[#00249c]"}
 
                         min-[500px]:left-[7.5%]
                         min-[500px]:right-[7.5%]

@@ -3,12 +3,14 @@
 import Link from 'next/link';
 import type { HomeNews } from "@/shared/api/fetchHome";
 import { useTranslations } from 'next-intl';
+import { getAssetUrl } from '@/shared/api/utils';
 
 type NewsCardProps = { index: number; item?: HomeNews };
 
 export function NewsCard({ index, item }: NewsCardProps) {
   const t = useTranslations('Home');
   const featured = index === 0;
+  const fallbackImage = `/figma/${featured ? 'af16e.png' : 'bc62e.png'}`;
   return (
     <Link
       href="/news"
@@ -18,7 +20,12 @@ export function NewsCard({ index, item }: NewsCardProps) {
     >
       <img
         className={`absolute top-0 left-0 w-full object-cover max-[600px]:h-[150px] ${featured ? 'h-[72%]' : 'h-[74%]'}`}
-        src={item?.image ?? `/figma/${featured ? 'af16e.png' : 'bc62e.png'}`}
+        src={getAssetUrl(item?.image) ?? fallbackImage}
+        onError={(event) => {
+          if (event.currentTarget.src !== new URL(fallbackImage, window.location.href).href) {
+            event.currentTarget.src = fallbackImage;
+          }
+        }}
         alt=""
       />
       <div
