@@ -34,6 +34,3 @@ build&push:
 # reports). Give both branch scans enough time to finish on the shell runner.
 scan-staging:
   timeout: 20m
-
-scan-production:
-  timeout: 20m
