@@ -22,6 +22,8 @@ RUN apk update && apk upgrade --no-cache \
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/public ./public
+COPY --from=builder /app/next.config.* ./
+COPY --from=builder /app/package*.json ./
 EXPOSE 3000
 
 CMD ["node", "node_modules/next/dist/bin/next", "start"]

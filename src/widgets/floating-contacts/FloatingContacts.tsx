@@ -4,10 +4,10 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 const contactIcons = [
-  { src: "ant-design_instagram-filled.svg", label: "Instagram", href: "/contacts" },
-  { src: "akar-icons_youtube-fill.svg", label: "YouTube", href: "/contacts" },
-  { src: "Telegram.svg", label: "Telegram", href: "/contacts" },
-  { src: "Whatsap.svg", label: "WhatsApp", href: "https://wa.me/996509808280" },
+  { src: "ant-design_instagram-filled.svg", label: "Instagram", href: "https://www.instagram.com/uchkun_kg/" },
+  { src: "akar-icons_youtube-fill.svg", label: "YouTube", href: "https://www.youtube.com/@uchkun_kg" },
+  { src: "Telegram.svg", label: "Telegram", href: "https://t.me/uchkun_kg" },
+  { src: "Whatsap.svg", label: "WhatsApp", href: "https://wa.me/996706746747" },
 ] as const;
 
 function MessageIcon({ close = false }: { close?: boolean }) {

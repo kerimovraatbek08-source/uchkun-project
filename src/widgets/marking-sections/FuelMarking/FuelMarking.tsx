@@ -19,7 +19,7 @@ export const FuelMarking = () => {
             </div >
             <div className="bg-gradient-to-r from-[#00249C] from-40% to-[#478DFF] mb-[80px]">
                 <div className="container xl:p-[90px_0] sm:p-[70px_0] p-[40px_0]">
-                    <div className={`grid xl:gap-[25px] md:gap-[65px] gap-[45px] xl:grid-cols-${data?.fuel.features.length} sm:grid-cols-2 grid-cols-1`}>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-[25px] md:gap-[40px] gap-[30px]">
                         {data?.fuel.features.map((feature, index) => (
                             <div
                                 className="
