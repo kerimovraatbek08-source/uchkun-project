@@ -4,6 +4,7 @@ import { companyDirections } from '@/entities/home/model/data';
 import type { HomeDirection } from "@/shared/api/fetchHome";
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import { getAssetUrl } from '@/shared/api/utils';
 
 const directionRoutes = [
   "/document",
@@ -24,10 +25,10 @@ export function DirectionsSection({ directions }: DirectionsSectionProps) {
         {items.map((item, index) => (
           <Link
             key={item.id}
-            href={directionRoutes[index] ?? "/"}
+            href={item.url || directionRoutes[index] || "/"}
             aria-label={item.title}
             className="flex h-[354px] flex-col items-center justify-end gap-[20px] rounded-[10px] bg-cover bg-center px-[10px] pb-[64px] text-center text-[18px] text-white transition-[filter] hover:brightness-110 max-[600px]:h-[238px] max-[600px]:gap-[12px] max-[600px]:pb-[34px]"
-            style={{ backgroundImage: `linear-gradient(180deg, rgba(30,30,30,.25) 41%, #00249c 100%), url('${item.image ?? `/figma/${companyDirections[index % companyDirections.length].photo}`}')` }}
+            style={{ backgroundImage: `linear-gradient(180deg, rgba(30,30,30,.25) 41%, #00249c 100%), url('${getAssetUrl(item.image) ?? `/figma/${companyDirections[index % companyDirections.length].photo}`}')` }}
           >
             <img src={`/figma/${companyDirections[index % companyDirections.length].icon}`} width={72} height={72} alt="" />
             <span>{item.title}</span>

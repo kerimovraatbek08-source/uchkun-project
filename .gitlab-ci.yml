@@ -29,3 +29,8 @@ build&push:
       esac
       echo "NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL" > .env
     - !reference [.before_build, before_script]
+
+# The shared security-scan job runs Trivy and Grype twice each (table and JSON
+# reports). Give both branch scans enough time to finish on the shell runner.
+scan-staging:
+  timeout: 20m

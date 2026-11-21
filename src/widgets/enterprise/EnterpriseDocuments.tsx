@@ -18,7 +18,7 @@ export function EnterpriseDocuments({ documents }: EnterpriseDocumentsProps) {
           {(items.length ? items : [{ id: 1, title: t("openCharter"), file: "#enterprise-documents-files" }, { id: 2, title: t("openCertificate"), file: "#enterprise-documents-files" }]).map((item, index) => (
           <a key={item.id} className={`inline-flex min-h-[34px] w-full items-center justify-center gap-1 rounded-[5px] px-1 py-1 text-[8px] leading-[1.1] min-[640px]:min-h-[48px] min-[640px]:gap-2 min-[640px]:rounded-[8px] min-[640px]:px-3 min-[640px]:py-2 min-[640px]:text-[13px] min-[1024px]:h-[92px] min-[1024px]:gap-3 min-[1024px]:rounded-[14px] min-[1024px]:px-4 min-[1024px]:py-[18px] min-[1024px]:text-[24px] ${index === 0 ? "bg-[#002aa5] text-white" : "border border-[#002aa5] text-[#002aa5]"}`} href={item.file} target={item.file.startsWith("http") ? "_blank" : undefined} rel={item.file.startsWith("http") ? "noreferrer" : undefined}>
             {index === 0 ? <DownloadIcon className="h-4 w-4 shrink-0 min-[640px]:h-6 min-[640px]:w-6 min-[1024px]:h-9 min-[1024px]:w-9" /> : <DocumentBookmarkIcon className="h-4 w-4 shrink-0 min-[640px]:h-6 min-[640px]:w-6 min-[1024px]:h-9 min-[1024px]:w-9" />}
-            <span className="whitespace-nowrap">{item.title}</span>
+            <span className="min-w-0 whitespace-normal break-words text-center leading-tight">{item.title}</span>
           </a>
           ))}
         </div>
