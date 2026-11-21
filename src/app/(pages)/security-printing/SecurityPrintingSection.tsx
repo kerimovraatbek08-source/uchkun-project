@@ -1,5 +1,12 @@
 import Image from "next/image";
 import type { SecurityPrintingFeature } from "./api/fetchSecurityPrinting";
+import {
+  RobotArmIcon,
+  GearProtectionIcon,
+  FourCapsulesIcon,
+  StarFeatureIcon,
+  ShieldCheckIcon,
+} from "./SecurityPrintingIcons";
 
 interface SecurityPrintingSectionProps {
   title?: string;
@@ -9,6 +16,38 @@ interface SecurityPrintingSectionProps {
   imageFirst?: boolean;
 }
 
+function renderFeatureIcon(title: string, iconUrl?: string | null) {
+  if (iconUrl && !iconUrl.includes("Rectangle_") && (iconUrl.endsWith(".svg") || iconUrl.includes("/custom/"))) {
+    return (
+      <Image
+        src={iconUrl}
+        alt=""
+        width={32}
+        height={32}
+        className="h-full w-full object-contain"
+      />
+    );
+  }
+
+  const t = title.toLowerCase();
+  if (t.includes("производств") || t.includes("технолог")) {
+    return <RobotArmIcon className="w-7 h-7 text-white" />;
+  }
+  if (t.includes("защит") && !t.includes("стратег")) {
+    return <GearProtectionIcon className="w-7 h-7 text-white" />;
+  }
+  if (t.includes("вид") || t.includes("категор")) {
+    return <FourCapsulesIcon className="w-7 h-7 text-white" />;
+  }
+  if (t.includes("особенност") || t.includes("преимущ")) {
+    return <StarFeatureIcon className="w-7 h-7 text-white" />;
+  }
+  if (t.includes("стратег") || t.includes("значим")) {
+    return <ShieldCheckIcon className="w-7 h-7 text-white" />;
+  }
+  return <RobotArmIcon className="w-7 h-7 text-white" />;
+}
+
 export function SecurityPrintingSection({
   title,
   description,
@@ -16,6 +55,8 @@ export function SecurityPrintingSection({
   features = [],
   imageFirst = false,
 }: SecurityPrintingSectionProps) {
+  const displayImage = image || (imageFirst ? null : "/figma/f4f74.png");
+
   return (
     <section className="w-full py-12 md:py-20">
       <div className="container mx-auto grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
@@ -24,9 +65,9 @@ export function SecurityPrintingSection({
             imageFirst ? "lg:order-1" : "lg:order-2"
           }`}
         >
-          {image ? (
+          {displayImage ? (
             <Image
-              src={image}
+              src={displayImage}
               alt={title ?? ""}
               fill
               sizes="(max-width: 1023px) 100vw, 50vw"
@@ -57,19 +98,7 @@ export function SecurityPrintingSection({
             {features.map((feature) => (
               <article key={feature.id} className="flex min-w-0 items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#00249C] p-3 sm:h-14 sm:w-14">
-                  {feature.icon ? (
-                    <Image
-                      src={feature.icon}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="h-full w-full object-contain"
-                    />
-                  ) : (
-                    <span aria-hidden="true" className="text-lg font-semibold text-white">
-                      {feature.title.slice(0, 1)}
-                    </span>
-                  )}
+                  {renderFeatureIcon(feature.title, feature.icon)}
                 </div>
                 <div className="min-w-0 flex-1">
                   <h3 className="font-medium leading-tight text-[#00249C]">
