@@ -40,6 +40,8 @@ const DriverDocuments = () => {
             <Image
               src={document?.image ?? MyImg}
               alt={document?.title ?? t("driverAlt")}
+              width={538}
+              height={399}
               priority
               className="
                 w-full h-auto object-cover rounded-xl

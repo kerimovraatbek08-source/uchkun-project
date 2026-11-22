@@ -13,7 +13,7 @@ export const companyStats = [
 
 export const companyDirections = [
   { photo: 'f4f74.png', backgroundClass: "bg-[linear-gradient(180deg,rgba(30,30,30,.25)_41%,#00249c_100%),url('/figma/f4f74.png')]", icon: '3ded4.svg', name: 'Документы' },
-  { photo: 'a30a3.png', backgroundClass: "bg-[linear-gradient(180deg,rgba(30,30,30,.25)_41%,#00249c_100%),url('/figma/a30a3.png')]", icon: '65c8d.svg', name: 'Защищенная полиграфия' },
+  { photo: 'direction2.svg', backgroundClass: "bg-[linear-gradient(180deg,rgba(30,30,30,.25)_41%,#00249c_100%),url('/figma/a30a3.png')]", icon: '65c8d.svg', name: 'Защищенная полиграфия' },
   { photo: '19bf5.png', backgroundClass: "bg-[linear-gradient(180deg,rgba(30,30,30,.25)_41%,#00249c_100%),url('/figma/19bf5.png')]", icon: '3e22b.svg', name: 'Маркировка' },
   { photo: 'e7f71.png', backgroundClass: "bg-[linear-gradient(180deg,rgba(30,30,30,.25)_41%,#00249c_100%),url('/figma/e7f71.png')]", icon: 'b470a.svg', name: 'Печать книг' },
 ] as const;
