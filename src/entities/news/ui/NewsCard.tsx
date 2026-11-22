@@ -11,10 +11,9 @@ export function NewsCard({ index, item }: NewsCardProps) {
   const t = useTranslations('Home');
   const featured = index === 0;
   const fallbackImage = `/figma/${featured ? 'af16e.png' : 'bc62e.png'}`;
-  const newsHref = item?.id ? `/news/${item.id}` : (item?.url || item?.link || '/news');
   return (
     <Link
-      href={newsHref}
+      href="/news"
       className={`relative flex flex-col justify-end overflow-hidden rounded-[6px] bg-white bg-center text-white leading-[1.2] max-[1050px]:p-[6px] max-[600px]:text-[14px] max-[600px]:[&:nth-child(n+3)]:hidden min-[601px]:max-[1050px]:[&:nth-child(n+4)]:hidden ${featured
         ? 'row-span-2 p-[16px] text-[16px] max-[1050px]:p-[10px] max-[1050px]:text-[14px] max-[600px]:row-span-1 max-[600px]:p-[6px]'
         : 'p-[10px] text-[12px] max-[600px]:p-[6px]'}`}
