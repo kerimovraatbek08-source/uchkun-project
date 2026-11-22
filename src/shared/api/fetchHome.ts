@@ -25,9 +25,12 @@ export interface HomeDirection {
 }
 
 export interface HomeNews {
+  id?: number;
   title: string;
   image: string | null;
   short_description: string;
+  url?: string;
+  link?: string;
 }
 
 export interface HomeResponse {

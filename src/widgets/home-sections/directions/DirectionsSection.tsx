@@ -13,6 +13,23 @@ const directionRoutes = [
   "/priting",
 ] as const;
 
+function resolveDirectionRoute(item: HomeDirection, index: number): string {
+  const id = item.id?.toLowerCase() || '';
+  if (id.includes('doc') || id.includes('passport')) return '/document';
+  if (id.includes('secur')) return '/security-printing';
+  if (id.includes('mark')) return '/marking';
+  if (id.includes('book') || id.includes('print')) return '/priting';
+
+  if (item.url) {
+    const clean = item.url.replace(/\/+$/, '');
+    if (clean === '/documents' || clean === '/document') return '/document';
+    if (clean === '/print-books' || clean === '/printing' || clean === '/priting') return '/priting';
+    if (clean.startsWith('/')) return clean;
+  }
+
+  return directionRoutes[index % directionRoutes.length] || '/';
+}
+
 type DirectionsSectionProps = { directions?: HomeDirection[] };
 
 export function DirectionsSection({ directions }: DirectionsSectionProps) {
@@ -25,7 +42,7 @@ export function DirectionsSection({ directions }: DirectionsSectionProps) {
         {items.map((item, index) => (
           <Link
             key={item.id}
-            href={item.url || directionRoutes[index] || "/"}
+            href={resolveDirectionRoute(item, index)}
             aria-label={item.title}
             className="flex h-[354px] flex-col items-center justify-end gap-[20px] rounded-[10px] bg-cover bg-center px-[10px] pb-[64px] text-center text-[18px] text-white transition-[filter] hover:brightness-110 max-[600px]:h-[238px] max-[600px]:gap-[12px] max-[600px]:pb-[34px]"
             style={{ backgroundImage: `linear-gradient(180deg, rgba(30,30,30,.25) 41%, #00249c 100%), url('${getAssetUrl(item.image) ?? `/figma/${companyDirections[index % companyDirections.length].photo}`}')` }}

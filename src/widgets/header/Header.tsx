@@ -36,8 +36,18 @@ export const Header = () => {
   const isTransparent = isSolid;
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   
   const [expanded, setExpanded] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const items = [
     { label: t('about'), href: '/enterprise', dropdown: true },
@@ -172,7 +182,13 @@ export const Header = () => {
   );
 
   return (
-    <header className={`absolute inset-x-0 top-0 z-[100] isolate w-full overflow-visible font-sans ${isTransparent ? 'text-[#f6f6f6]' : 'rounded-b-[10px] bg-[#fffffe] text-[#010016]'}`}>
+    <header
+      className={`fixed inset-x-0 top-0 z-[100] isolate w-full overflow-visible font-sans transition-[background-color,box-shadow] duration-200 ${
+        isTransparent
+          ? (scrolled ? 'bg-[#0f215d]/95 backdrop-blur-md shadow-md text-[#f6f6f6]' : 'bg-transparent text-[#f6f6f6]')
+          : (scrolled ? 'bg-white/95 backdrop-blur-md shadow-md text-[#010016]' : 'rounded-b-[10px] bg-[#fffffe] text-[#010016]')
+      }`}
+    >
       <div className="container mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between min-[601px]:h-[84px] min-[1100px]:relative">
         <Link href="/" aria-label={common('homeLabel')} className="shrink-0">
           <img src="/figma/4f8d6.svg" alt="Учкун" width={136} height={32} className="h-[32px] w-[136px]" />

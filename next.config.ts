@@ -16,6 +16,41 @@ const nextConfig: NextConfig = {
     },
   },
 
+  async redirects() {
+    return [
+      {
+        source: "/documents",
+        destination: "/document",
+        permanent: true,
+      },
+      {
+        source: "/documents/:path*",
+        destination: "/document/:path*",
+        permanent: true,
+      },
+      {
+        source: "/print-books",
+        destination: "/priting",
+        permanent: true,
+      },
+      {
+        source: "/print-books/:path*",
+        destination: "/priting/:path*",
+        permanent: true,
+      },
+      {
+        source: "/printing",
+        destination: "/priting",
+        permanent: true,
+      },
+      {
+        source: "/printing/:path*",
+        destination: "/priting/:path*",
+        permanent: true,
+      },
+    ];
+  },
+
   images: {
     unoptimized: true,
     remotePatterns: [
