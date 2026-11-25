@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -11,29 +11,11 @@ const languages = [
   { code: 'en', label: 'Eng', name: 'English' },
 ] as const;
 
-const solidPages = [
-  '/',
-  '/contacts',
-  '/marking',
-  '/vacancies',
-  '/management-history',
-  '/document',
-  '/enterprise',
-  '/priting',
-  '/management-history/board-of-directors',
-  '/management-history/management-team',
-  '/security-printing'
-];
-
 export const Header = () => {
   const t = useTranslations('Navigation');
   const common = useTranslations('Common');
   const selectedLanguage = useLocale();
   const pathname = usePathname();
-  const router = useRouter();
-  const isSolid = solidPages.includes(pathname);
-
-  const isTransparent = isSolid;
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   
@@ -124,8 +106,6 @@ export const Header = () => {
   }, []);
 
   const CloseIcon = () => <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
-  const arrow = isTransparent ? '64dec.svg' : 'fc7b8.svg';
-
   const renderResponsiveItems = (variant: "tablet" | "mobile") => (
     <div className={variant === "tablet" ? "ml-[103px] flex w-[177px] shrink-0 flex-col items-start gap-[23px]" : "ml-[calc(50%-50px)] flex w-[190px] max-w-[calc(100%-20px)] shrink-0 flex-col items-start gap-[8px] self-start"}>
       {items.map(item => (
@@ -172,58 +152,66 @@ export const Header = () => {
   );
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-[100] isolate w-full overflow-visible font-sans ${isTransparent ? 'text-[#f6f6f6]' : 'rounded-b-[10px] bg-[#fffffe] text-[#010016]'}`}>
-      <div className="container mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between min-[601px]:h-[84px] min-[1100px]:relative">
+    <header className="fixed inset-x-0 top-0 z-[100] isolate w-full overflow-visible bg-white font-sans text-[#123877] shadow-[0_2px_14px_rgba(15,45,100,.08)]">
+        <div className="container mx-auto flex h-[64px] w-full max-w-[1440px] items-center justify-between min-[601px]:h-[84px] min-[1100px]:relative">
         <Link href="/" aria-label={common('homeLabel')} className="shrink-0">
           <img src="/figma/4f8d6.svg" alt="Учкун" width={136} height={32} className="h-[32px] w-[136px]" />
         </Link>
 
-        <nav aria-label={common('mainNavigation')} className="relative z-[110] hidden min-w-0 shrink-0 items-center gap-[20px] overflow-visible whitespace-nowrap text-[16px] font-semibold leading-[1.4] min-[1100px]:absolute min-[1100px]:left-1/2 min-[1100px]:flex min-[1100px]:-translate-x-1/2 min-[1100px]:text-[#010016]">
-          {items.map(item => (
-            <div key={item.label} className="relative shrink-0">
-              {item.dropdown ? (
-                <>
-                  <button type="button" aria-expanded={expanded === item.label} onClick={() => setExpanded(current => current === item.label ? null : item.label)} className="flex h-[46px] items-center gap-[4px] whitespace-nowrap bg-transparent p-0 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-[#cb9a42]">
-                    {item.label} {expanded === item.label ? <CloseIcon /> : <img src="/figma/fc7b8.svg" width={14} height={8} alt="" />}
-                  </button>
-                  {expanded === item.label && (
-                    <div className="absolute left-0 top-[43px] z-[120] flex min-w-[230px] flex-col gap-[8px] whitespace-normal bg-transparent pt-[3px] text-[14px] font-medium leading-[1.25] text-[#010016] drop-shadow-[0_1px_2px_rgba(0,0,0,.35)]">
-                      {item.label === t('activities') ? (
-                        <>
-                          <Link href="/document" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_docs')}</Link>
-                          <Link href="/security-printing" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">{t('sub_secure_print')}</Link>
-                          <Link href="/marking" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_marking')}</Link>
-                          <Link href="/priting" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_book_print')}</Link>
-                        </>
-                      ) : (
-                        <>
-                          <Link href="/management-history" onClick={() => setExpanded(null)} className="whitespace-nowrap hover:underline">{t('sub_management')}</Link>
-                          <Link href="/enterprise" onClick={() => setExpanded(null)} className="hover:underline">{t('sub_enterprise')}</Link>
-                        </>
-                      )}
-                    </div>
-                  )}
-                </>
-              ) : (
-                <Link href={item.href} className="flex h-[46px] items-center whitespace-nowrap bg-transparent p-0 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-[#cb9a42]">{item.label}</Link>
-              )}
-            </div>
-          ))}
+        <nav aria-label={common('mainNavigation')} className="relative z-[110] hidden min-w-0 shrink-0 items-center gap-[12px] overflow-visible whitespace-nowrap text-[16px] font-semibold leading-[1.4] text-[#123877] min-[1100px]:absolute min-[1100px]:left-1/2 min-[1100px]:flex min-[1100px]:-translate-x-1/2">
+          {items.map(item => {
+            const isExpanded = expanded === item.label;
+            const subitems = item.label === t('activities')
+              ? [
+                  { name: t('sub_docs'), href: '/document' },
+                  { name: t('sub_secure_print'), href: '/security-printing' },
+                  { name: t('sub_marking'), href: '/marking' },
+                  { name: t('sub_book_print'), href: '/priting' },
+                ]
+              : [
+                  { name: t('sub_management'), href: '/management-history' },
+                  { name: t('sub_enterprise'), href: '/enterprise' },
+                ];
+
+            return (
+              <div key={item.label} className="relative shrink-0">
+                {item.dropdown ? (
+                  <>
+                    <button type="button" aria-expanded={isExpanded} onClick={() => setExpanded(current => current === item.label ? null : item.label)} className={`flex h-[42px] items-center gap-[7px] whitespace-nowrap rounded-full px-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cb9a42] ${isExpanded ? 'bg-[#123f91] text-white' : 'bg-transparent text-[#123877] hover:bg-[#edf3ff]'}`}>
+                      {item.label}
+                      {isExpanded ? <CloseIcon /> : <img src="/figma/fc7b8.svg" width={14} height={8} alt="" className="[filter:brightness(0)_saturate(100%)_invert(19%)_sepia(33%)_saturate(1999%)_hue-rotate(190deg)_brightness(89%)_contrast(91%)]" />}
+                    </button>
+                    {isExpanded && (
+                      <div className="absolute left-0 top-[48px] z-[120] flex min-w-[248px] flex-col gap-[2px] rounded-[12px] bg-[#123f91] p-[8px] text-[14px] font-medium leading-[1.3] text-white shadow-[0_12px_28px_rgba(18,63,145,.28)] animate-[submenu-in_180ms_ease-out]">
+                        {subitems.map(subitem => (
+                          <Link key={subitem.href} href={subitem.href} onClick={() => setExpanded(null)} className={`block rounded-[7px] px-[11px] py-[9px] whitespace-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${pathname === subitem.href ? 'bg-[#315fba]' : 'hover:bg-white/15'}`}>
+                            {subitem.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <Link href={item.href} className="flex h-[42px] items-center whitespace-nowrap rounded-full px-[10px] text-[#123877] transition-colors hover:bg-[#edf3ff] focus-visible:outline-2 focus-visible:outline-[#cb9a42]">{item.label}</Link>
+                )}
+              </div>
+            );
+          })}
         </nav>
 
         <div className="ml-auto hidden h-[46px] shrink-0 items-center gap-[20px] min-[601px]:flex">
           <Link href="/search" aria-label={common('goToSearch')} className="flex h-[46px] w-[24px] items-center justify-center focus-visible:outline-2 focus-visible:outline-[#cb9a42]">
-            <img src="/figma/a115d.svg" width={24} height={24} alt="" />
+            <img src="/figma/a115d.svg" width={24} height={24} alt="" className="[filter:brightness(0)_saturate(100%)_invert(19%)_sepia(33%)_saturate(1999%)_hue-rotate(190deg)_brightness(89%)_contrast(91%)]" />
           </Link>
           <div className="relative">
-            <button type="button" aria-label={common('chooseLanguage')} aria-expanded={languageOpen} onClick={() => setLanguageOpen(value => !value)} className="flex h-[46px] items-center gap-[4px] text-[18px] font-semibold text-[#010016] focus-visible:outline-2 focus-visible:outline-[#cb9a42]">
+            <button type="button" aria-label={common('chooseLanguage')} aria-expanded={languageOpen} onClick={() => setLanguageOpen(value => !value)} className="flex h-[46px] items-center gap-[4px] text-[18px] font-semibold text-[#123877] focus-visible:outline-2 focus-visible:outline-[#cb9a42]">
               {languages.find(item => item.code === selectedLanguage)?.label}
-              <img src="/figma/fc7b8.svg" width={14} height={8} alt="" />
+              <img src="/figma/fc7b8.svg" width={14} height={8} alt="" className="[filter:brightness(0)_saturate(100%)_invert(19%)_sepia(33%)_saturate(1999%)_hue-rotate(190deg)_brightness(89%)_contrast(91%)]" />
             </button>
             {languageOpen && (
-              <div className="absolute right-0 top-[48px] z-[80] w-[155px] rounded-[10px] bg-[#111827] p-[8px] text-white shadow-lg">
+              <div className="flex flex-col gap-1 absolute right-0 top-[48px] z-[80] w-[155px] rounded-[10px] bg-[#123f91] p-[8px] text-white shadow-[0_12px_28px_rgba(18,63,145,.28)]">
                 {languages.map(item => (
-                  <button key={item.code} type="button" aria-pressed={selectedLanguage === item.code} onClick={() => handleLanguageChange(item.code)} className="block w-full rounded px-3 py-2 text-left text-[14px] hover:bg-white/10">
+                  <button key={item.code} type="button" aria-pressed={selectedLanguage === item.code} onClick={() => handleLanguageChange(item.code)} className={`block w-full rounded-[7px] px-3 py-2 text-left text-[14px] transition-colors ${selectedLanguage === item.code ? 'bg-[#315fba]' : 'hover:bg-white/15'}`}>
                     {item.label} · {item.name}
                   </button>
                 ))}
@@ -256,7 +244,7 @@ export const Header = () => {
           onClick={() => { setMenuOpen(true); setExpanded(null); setLanguageOpen(false); }}
           className={`relative z-[80] ml-[20px] hidden h-[46px] w-[46px] shrink-0 items-center justify-center focus-visible:outline-2 focus-visible:outline-[#cb9a42] min-[601px]:flex min-[1100px]:hidden ${menuOpen ? "invisible pointer-events-none" : ""}`}
         >
-          <span aria-hidden="true" className={`flex h-[30px] w-[36px] flex-col justify-between py-[4px] ${isTransparent ? 'text-white' : 'text-[#111827]'}`}>
+          <span aria-hidden="true" className="flex h-[30px] w-[36px] flex-col justify-between py-[4px] text-[#111827]">
             <span className="block h-[3px] w-full rounded-full bg-current" />
             <span className="block h-[3px] w-full rounded-full bg-current" />
             <span className="block h-[3px] w-full rounded-full bg-current" />
